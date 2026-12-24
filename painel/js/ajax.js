@@ -29,103 +29,156 @@ function inserir() {
 
 
 
-$("#form").submit(function () {
+$("#form").submit(function (event) {
 
     event.preventDefault();
     var formData = new FormData(this);
-
-    $('#mensagem').text('Salvando...')
     $('#btn_salvar').hide();
     $('#btn_carregando').show();
-
     $.ajax({
         url: 'paginas/' + pag + "/salvar.php",
         type: 'POST',
         data: formData,
-
         success: function (mensagem) {
             $('#mensagem').text('');
             $('#mensagem').removeClass()
             if (mensagem.trim() == "Salvo com Sucesso") {
-
                 $('#btn-fechar').click();
                 sucesso();
                 listar();
-
                 $('#mensagem').text('')
-
             } else {
-
                 $('#mensagem').addClass('text-danger')
                 $('#mensagem').text(mensagem)
             }
-
             $('#btn_salvar').show();
             $('#btn_carregando').hide();
-
         },
-
         cache: false,
         contentType: false,
         processData: false,
-
     });
-
 });
 
 
 
-function excluir(id) {
-    //$('#mensagem-excluir').text('Excluindo...')
 
-    $('body').removeClass('timer-alert');
-    Swal.fire({
+	$("#form-arquivos").submit(function(event) {
+		event.preventDefault();
+		var formData = new FormData(this);
+
+        $('#btn_inserir').hide();
+    $('#btn_carregando_inserir').show();
+
+		$.ajax({
+			url: 'paginas/' + pag + "/arquivos.php",
+			type: 'POST',
+			data: formData,
+
+			success: function(mensagem) {
+				$('#mensagem-arquivo').text('');
+				$('#mensagem-arquivo').removeClass()
+				if (mensagem.trim() == "Inserido com Sucesso") {
+					//$('#btn-fechar-arquivos').click();
+					$('#nome-arq').val('');
+					$('#arquivo_conta').val('');
+					$('#target-arquivos').attr('src', 'images/arquivos/sem-foto.png');
+					listarArquivos();
+				} else {
+					$('#mensagem-arquivo').addClass('text-danger')
+					$('#mensagem-arquivo').text(mensagem)
+				}
+                $('#btn_inserir').show();
+                $('#btn_carregando_inserir').hide();
+			},
+			cache: false,
+			contentType: false,
+			processData: false,
+		});
+	});
+
+
+	function listarArquivos() {
+		var id = $('#id-arquivo').val();
+		$.ajax({
+			url: 'paginas/' + pag + "/listar-arquivos.php",
+			method: 'POST',
+			data: {
+				id
+			},
+			dataType: "text",
+			success: function(result) {
+				$("#listar-arquivos").html(result);
+			}
+		});
+	}
+
+
+
+
+
+
+// ALERT EXCLUIR #######################################
+function excluir(id) {
+    const swalWithBootstrapButtons = Swal.mixin({
+        customClass: {
+            confirmButton: "btn btn-success", // Adiciona margem à direita do botão "Sim, Excluir!"
+            cancelButton: "btn btn-danger me-1"
+        },
+        buttonsStyling: false
+    });
+
+    swalWithBootstrapButtons.fire({
         title: "Deseja Excluir?",
         text: "Você não conseguirá recuperá-lo novamente!",
-        icon: 'warning',
+        icon: "warning",
         showCancelButton: true,
-        confirmButtonColor: '#d33', // Cor do botão de confirmação (vermelho)
-        cancelButtonColor: '#3085d6', // Cor do botão de cancelamento (azul)
         confirmButtonText: "Sim, Excluir!",
-        cancelButtonText: "Cancel",
+        cancelButtonText: "Não, Cancelar!",
         reverseButtons: true
     }).then((result) => {
         if (result.isConfirmed) {
-
-
+            // Realiza a requisição AJAX para excluir o item
             $.ajax({
                 url: 'paginas/' + pag + "/excluir.php",
                 method: 'POST',
                 data: { id },
                 dataType: "html",
-
                 success: function (mensagem) {
                     if (mensagem.trim() == "Excluído com Sucesso") {
-
-                        // Ação de exclusão aqui
-                        Swal.fire({
-                            title: 'Excluido com Sucesso!',
+                        // Exibe mensagem de sucesso após a exclusão
+                        swalWithBootstrapButtons.fire({
+                            title: mensagem,
                             text: 'Fecharei em 1 segundo.',
                             icon: "success",
-                            timer: 1000
-                        })
-                        //excluido();
+                            timer: 1000,
+                            timerProgressBar: true,
+                            confirmButtonText: 'OK',
+                        });
                         listar();
-                        limparCampos();
-
-
+                        limparCampos()
                     } else {
-                        $('#mensagem-excluir').addClass('text-danger')
-                        $('#mensagem-excluir').text(mensagem)
+                        // Exibe mensagem de erro se a requisição falhar
+                        swalWithBootstrapButtons.fire({
+                            title: "Opss!",
+                            text: mensagem,
+                            icon: "error",
+                            confirmButtonText: 'OK',
+                        });
                     }
                 }
             });
-            
+        } else if (result.dismiss === Swal.DismissReason.cancel) {
+            swalWithBootstrapButtons.fire({
+                title: "Cancelado",
+                text: "Fecharei em 1 segundo.",
+                icon: "error",
+                timer: 1000,
+                timerProgressBar: true,
+            });
         }
     });
-        
-
-};
+}
 
 
 function excluirMultiplos(id) {
@@ -139,7 +192,7 @@ function excluirMultiplos(id) {
 
         success: function (mensagem) {
             if (mensagem.trim() == "Excluído com Sucesso") {
-                //listar();
+                listar();
                 limparCampos()
             } else {
                 $('#mensagem-excluir').addClass('text-danger')
@@ -170,16 +223,74 @@ function ativar(id, acao) {
 }
 
 
-function mascara_moeda(valor) {
 
-    var valorAlterado = $('#' + valor).val();
-    valorAlterado = valorAlterado.replace(/\D/g, ""); // Remove todos os não dígitos
-    valorAlterado = valorAlterado.replace(/(\d+)(\d{2})$/, "$1,$2"); // Adiciona a parte de centavos
-    valorAlterado = valorAlterado.replace(/(\d)(?=(\d{3})+(?!\d))/g, "$1."); // Adiciona pontos a cada três dígitos
-    valorAlterado = valorAlterado;
-    $('#' + valor).val(valorAlterado);
+//############### ALERTAS #########################################
+
+// ALERT SALVAR FINAL ##############
+function alertsucesso(mensagem) {
+    $('body').removeClass('timer-alert');
+    Swal.fire({
+        title: mensagem,
+        text: 'Fecharei em 1 segundo.',
+        icon: "success",
+        timer: 1000,
+        timerProgressBar: true,
+        confirmButtonText: 'OK',
+    })
 }
 
+function alertCobrar(mensagem) {
+    $('body').removeClass('timer-alert');
+    Swal.fire({
+        title: mensagem,
+        icon: "success",
+        confirmButtonText: 'OK',
+    })
+}
+
+//ALERTA MENSAGEM EXCLUIDO ###################
+function alertexcluido(mensagem) {
+    $('body').removeClass('timer-alert');
+    Swal.fire({
+        title: mensagem,
+        text: 'Fecharei em 2 segundo.',
+        icon: "success",
+        timer: 2000,
+        timerProgressBar: true,
+        confirmButtonText: 'OK',
+    })
+}
+
+
+
+// ALERT ERRO ##############
+function alertErro(mensagem) {
+    $('body').removeClass('timer-alert');
+    Swal.fire({
+        title: 'Opss...',
+        text: mensagem,
+        icon: "error",
+        confirmButtonText: 'OK',
+        // Adicione a opção `target` se necessário
+        target: document.body // ou um seletor específico se necessário
+    });
+}
+
+
+//############### MÁSCRAS MOEDAS #########################################
+function mascaraMoeda(elemento) {
+    let value = elemento.value;
+    // Remove todos os caracteres que não são números
+    value = value.replace(/\D/g, '');
+    // Converte o valor para um número decimal com duas casas
+    value = (value / 100).toFixed(2);
+    // Substitui ponto por vírgula
+    value = value.replace('.', ',');
+    // Adiciona separadores de milhar
+    value = value.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    // Atualiza o valor do input sem o prefixo "R$"
+    elemento.value = value;
+}
 
 // FUNÇÃO PARA FORMATAR VALOR PARA REAL
 function formatarParaReal(valor) {
@@ -203,3 +314,16 @@ function formatarMoeda(input) {
 }
 
 
+
+
+// FUNÇÃO PARA VERIFICAR TELEFONE
+function verificarTelefone(tel, valor) {
+    if (valor.length > 14) {
+        $('#' + tel).mask('(00) 00000-0000');
+    } else if (valor.length == 14) {
+        $('#' + tel).mask('(00) 0000-00000');
+    } else {
+        $('#' + tel).mask('(00) 0000-0000');
+
+    }
+}

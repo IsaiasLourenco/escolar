@@ -22,3 +22,11 @@ function converterData(data) {
     // Retornar a data
     return `${ano}-${mes}-${dia} ${hora}:${minuto}`;
 }
+
+
+// Converter a data selecionada para o formato necessário
+function formatarDataParaDatetimeLocal(data) {
+    const dataISO = new Date(data).toISOString();
+    const dataFormatada = dataISO.slice(0, 16); // "YYYY-MM-DDTHH:MM"
+    return dataFormatada;
+}

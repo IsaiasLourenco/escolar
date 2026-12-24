@@ -1,7 +1,7 @@
 <?php 
 
 if($api_whatsapp == 'menuia'){
-	 $mensagem_whatsapp = str_replace("%0A", "\n", $mensagem_whatsapp); 
+	 @$mensagem = str_replace("%0A", "\n", $mensagem); 
 	 
 	$curl = curl_init();
 
@@ -18,7 +18,7 @@ if($api_whatsapp == 'menuia'){
 	  'appkey' => $token_whatsapp,
 	  'authkey' => $instancia_whatsapp,
 	  'to' => $telefone_envio,
-	  'message' => $mensagem_whatsapp,
+	  'message' => $mensagem,
 	  'sandbox' => 'false'
 	  ),
 	));
@@ -37,7 +37,7 @@ if($api_whatsapp == 'wm'){
 	$data = array('instance' => $instancia_whatsapp,
 	              'to' => $telefone_envio,
 	              'token' => $token_whatsapp,
-	              'message' => $mensagem_whatsapp);
+	              'message' => $mensagem);
 
 	$options = array('http' => array(
 	               'method' => 'POST',
@@ -54,7 +54,7 @@ if($api_whatsapp == 'wm'){
 
 
 if($api_whatsapp == 'newtek'){
-	$mensagem_whatsapp = str_replace("%0A", "\n", $mensagem_whatsapp); 
+	$mensagem = str_replace("%0A", "\n", $mensagem); 
 	$curl = curl_init();
 
 curl_setopt_array($curl, array(
@@ -69,7 +69,7 @@ curl_setopt_array($curl, array(
   CURLOPT_POSTFIELDS => json_encode(array(
     "instancia" => $instancia_whatsapp,
     "token" => $token_whatsapp,
-    "mensagem" => $mensagem_whatsapp,
+    "mensagem" => $mensagem,
     "para" => array($telefone_envio),
     "delay" => "1"
   )),

@@ -91,9 +91,9 @@ if ($total_reg > 0) {
 //PEGAR O TOTAL DAS CONTAS A PAGAR
 if ($mostrar_registros == 'Não') {
 
-	$query = $pdo->query("SELECT * from $tabela where usuario_lanc = '$id_usuario'");
+	$query = $pdo->query("SELECT * from $tabela where usuario_lanc = '$id_usuario' $tipo_data >= '$dataInicial' and vencimento <= '$dataFinal'");
 } else {
-	$query = $pdo->query("SELECT * from $tabela");
+	$query = $pdo->query("SELECT * from $tabela where $tipo_data >= '$dataInicial' and vencimento <= '$dataFinal'");
 }
 $res = $query->fetchAll(PDO::FETCH_ASSOC);
 $total_reg = @count($res);
@@ -135,7 +135,7 @@ if ($total_am > 0) {
 
 
 //PEGAR O TOTAL DAS CONTAS A PAGAR RECEBIDAS
-$query = $pdo->query("SELECT * from $tabela where pago = 'Sim' $sql_usuario_lanc");
+$query = $pdo->query("SELECT * from $tabela where pago = 'Sim' and $tipo_data >= '$dataInicial' and vencimento <= '$dataFinal' $sql_usuario_lanc");
 $res = $query->fetchAll(PDO::FETCH_ASSOC);
 $total_pg = @count($res);
 if ($total_pg > 0) {
@@ -197,8 +197,9 @@ if ($linhas > 0) {
 	<tr> 
 	<th align="center" width="5%" class="text-center">Selecionar</th>
 	<th>Descrição</th>	
-	<th class="">Valor</th>	
-	<th>Cliente</th>	
+	<th class="">Valor</th>
+	<th>Subtotal</th>
+	<th>Cliente</th>
 	<th>Vencimento</th>	
 	<th>Pagamento</th>		
 	<th class="text-center">Arquivo</th>	
@@ -247,12 +248,6 @@ HTML;
 		$descontoF = @number_format($desconto, 2, ',', '.');
 		$taxaF = @number_format($taxa, 2, ',', '.');
 		$subtotalF = @number_format($subtotal, 2, ',', '.');
-
-		if ($pago == "Sim") {
-			$valor_finalF = @number_format($subtotal, 2, ',', '.');
-		} else {
-			$valor_finalF = @number_format($valor, 2, ',', '.');
-		}
 
 
 
@@ -346,12 +341,20 @@ HTML;
 			$ocultar_pendentes = 'ocultar';
 		}
 
+		if ($pago == 'Sim') {
+			$ocultar_checkbox = 'ocultar';	
+		}else{
+			$ocultar_checkbox = '';
+		}
+
+
 		$valor_multa = 0;
 		$valor_juros = 0;
 		$classe_venc = '';
 		if (@strtotime($vencimento) < @strtotime($data_hoje)) {
 			$classe_venc = 'text-danger';
 			$valor_multa = $multa_atraso;
+
 
 			//pegar a quantidade de dias que o pagamento está atrasado
 			$dif = @strtotime($data_hoje) - @strtotime($vencimento);
@@ -360,12 +363,17 @@ HTML;
 			$valor_juros = ($valor * $juros_atraso / 100) * $dias_vencidos;
 		}
 
+		$valor_jurosF = @number_format($valor_juros, 2, ',', '.');
+
+
 		$total_pendentesF = @number_format($total_pendentes, 2, ',', '.');
 		$total_pagoF = @number_format($total_pago, 2, ',', '.');
 
 		$taxa_conta = $taxa_pgto * $valor / 100;
 
+		
 
+		$taxa_contaF = @number_format($taxa_conta, 2, ',', '.');
 
 
 		//PEGAR RESIDUOS DA CONTA
@@ -417,54 +425,55 @@ HTML;
 			}
 		}
 
-		if ($valor_finalF < $subtotal) {
-			$valor_finalF = $subtotal;
-		}
-
 
 		echo <<<HTML
 
 <tr style="background: {$classe_pago2}">
 <td align="center">
-<div class="custom-checkbox custom-control">
+<div class="custom-checkbox custom-control {$ocultar_checkbox}">
 <input type="checkbox" class="custom-control-input" id="seletor-{$id}" onchange="selecionar('{$id}')">
 <label for="seletor-{$id}" class="custom-control-label mt-1 text-dark"></label>
 </div>
 </td>
 <td><i class="fa fa-square {$classe_pago} mr-1"></i> {$descricao} {$classe_rec}</td>
-<td class="">R$ {$valor_finalF} <small><a href="#" onclick="mostrarResiduos('{$id}')" class="text-danger" title="Ver Resíduos">{$vlr_antigo_conta}</a></small></td>	
+<td class="">R$ {$valorF} <small><a href="#" onclick="mostrarResiduos('{$id}')" class="text-danger" title="Ver Resíduos">{$vlr_antigo_conta}</a></small></td>	
+<td>{$subtotalF}</td>
 <td>{$nome_cliente}</td>
 <td class="esc {$classe_venc}">{$vencimentoF}</td>
 <td>{$data_pgtoF}</td>
 
 <td><a href="images/contas/{$arquivo}" target="_blank"><img src="images/contas/{$tumb_arquivo}" width="25px"></a></td>
 <td>
-	<big><a class="icones_mobile {$ocultar}" href="#" onclick="editar('{$id}','{$descricao}','{$valor}','{$cliente}','{$vencimento}','{$data_pgto}','{$forma_pgto}','{$frequencia}','{$obs}','{$tumb_arquivo}','{$quant_recorrencia}')" title="Editar Dados"><i class="fa fa-edit text-primary"></i></a></big>
+	<a class="btn btn-info-light btn-sm {$ocultar}" href="#" onclick="editar('{$id}','{$descricao}','{$valor}','{$cliente}','{$vencimento}','{$data_pgto}','{$forma_pgto}','{$frequencia}','{$obs}','{$tumb_arquivo}','{$quant_recorrencia}')" title="Editar Dados"><i class="fa fa-edit"></i></a>
 
-<big><a href="#" onclick="excluirConta('{$id}')" title="Excluir"><i class="fa fa-trash-can text-danger"></i></a></big>
+<a class="btn btn-danger-light btn-sm {$ocultar}" href="#" onclick="excluirConta('{$id}')" title="Excluir"><i class="fa fa-trash-can"></i></a>
 
-<big><a class="icones_mobile" href="#" onclick="mostrar('{$descricao}','{$valorF}','{$nome_cliente}','{$vencimentoF}','{$data_pgtoF}','{$nome_pgto}','{$nome_frequencia}','{$obs}','{$tumb_arquivo}','{$multaF}','{$jurosF}','{$descontoF}','{$taxaF}','{$subtotalF}','{$nome_usu_lanc}','{$nome_usu_pgto}', '{$pago}', '{$arquivo}','{$quant_recorrencia}')" title="Mostrar Dados"><i class="fa fa-info-circle text-primary"></i></a></big>
+<a class="btn btn-warning-light btn-sm" href="#" onclick="mostrar('{$descricao}','{$valorF}','{$nome_cliente}','{$vencimentoF}','{$data_pgtoF}','{$nome_pgto}','{$nome_frequencia}','{$obs}','{$tumb_arquivo}','{$multaF}','{$jurosF}','{$descontoF}','{$taxaF}','{$subtotalF}','{$nome_usu_lanc}','{$nome_usu_pgto}', '{$pago}', '{$arquivo}','{$quant_recorrencia}')" title="Mostrar Dados"><i class="fa-regular fa-eye"></i></a>
 
-<big><a class="{$ocultar} icones_mobile" href="#" onclick="baixar('{$id}', '{$valor}', '{$descricao}', '{$forma_pgto}', '{$taxa_conta}', '{$valor_multa}', '{$valor_juros}')" title="Baixar Conta"><i class="fa fa-check-square " style="color:#079934"></i></a></big>
+<a class="{$ocultar} btn btn-success-light btn-sm" href="#" onclick="baixar('{$id}', '{$valorF}', '{$descricao}', '{$forma_pgto}', '{$taxa_contaF}', '{$valor_multa}', '{$valor_jurosF}')" title="Baixar Conta"><i class="fa fa-check-square"></i></a>
 
-	<big><a  class="{$ocultar} icones_mobile" href="#" onclick="parcelar('{$id}', '{$valor}', '{$descricao}')" title="Parcelar Conta"><i class="fa fa-calendar-o " style="color:#7f7f7f"></i></a></big>
+	<a  class="{$ocultar} btn btn-dark-light btn-sm" href="#" onclick="parcelar('{$id}', '{$valor}', '{$descricao}')" title="Parcelar Conta"><i class="fa fa-calendar-o"></i></a>
 
-		<big><a class="icones_mobile" href="#" onclick="arquivo('{$id}', '{$descricao}')" title="Inserir / Ver Arquivos"><i class="fa fa-file-o " style="color:#22146e"></i></a></big>
+		<a class="btn btn-dark-light btn-sm" href="#" onclick="arquivo('{$id}', '{$descricao}')" title="Inserir / Ver Arquivos"><i class="fa fa-file-o"></i></a>
 
-		<big><a class="{$ocultar} {$ocultar_cobranca} icones_mobile" href="#" onclick="cobrar('{$id}')" title="Gerar Cobrança"><i class="bi bi-whatsapp " style="color:green"></i></a></big>
+		<a class="{$ocultar} {$ocultar_cobranca} btn-success-light btn-sm" href="#" onclick="cobrar('{$id}')" title="Gerar Cobrança"><i class="bi bi-whatsapp"></i></a>
 
-		<big><a href="#" onclick="cancelarRec('{$id}')" title="Cancelar Recorrência" class="{$ocultar_rec}"><i class="fa fa-ban text-danger"></i></a></big>
+		<a href="#" onclick="cancelarRec('{$id}')" title="Cancelar Recorrência" class="{$ocultar_rec} btn btn-danger-light btn-sm"><i class="fa fa-ban"></i></a>
 
-			<form   method="POST" action="rel/recibo_conta_class.php" target="_blank" style="display:inline-block">
+			<span class="{$ocultar_pendentes} btn btn-dark-light btn-sm">
+				<form   method="POST" action="rel/recibo_conta_class.php" target="_blank" style="display:inline-block">
 					<input type="hidden" name="id" value="{$id}">
-					<big><button class="{$ocultar_pendentes} icones_mobile" title="PDF do Recibo Conta" style="background:transparent; border:none; margin:0; padding:0"><i class="fa fa-file-pdf-o " style="color:green"></i></button></big>
+					<button class="{$ocultar_pendentes}" title="PDF do Recibo Conta" style="background:transparent; border:none; margin:0; padding:0"><i class="fa fa-file-pdf-o"></i></button>
 					</form>
+			</span>
 
 
+			<span class="{$ocultar_pendentes} btn btn-secondary-light btn-sm">
 					<form   method="POST" action="rel/imp_recibo.php" target="_blank" style="display:inline-block">
 					<input type="hidden" name="id" value="{$id}">
-					<big><button class="{$ocultar_pendentes} icones_mobile" title="Imprimir Recibo 80mmm" style="background:transparent; border:none; margin:0; padding:0"><i class="fa fa-print " style="color:#666464"></i></button></big>
+					<button class="{$ocultar_pendentes}" title="Imprimir Recibo 80mmm" style="background:transparent; border:none; margin:0; padding:0"><i class="fa fa-print"></i></button>
 					</form>
+	</span>
 
 
 
@@ -486,12 +495,6 @@ HTML;
 </small>
 <br>
 
-
-			<p align="right" style="margin-top: -10px">
-				<span style="margin-right: 10px">Total Pendentes  <span style="color:red">R$ {$total_pendentesF} </span></span>
-				<span>Total Pago  <span style="color:green">R$ {$total_pagoF} </span></span>
-			</p>
-
 HTML;
 } else {
 	echo '<small>Nenhum Registro Encontrado!</small>';
@@ -501,14 +504,19 @@ HTML;
 
 
 <script type="text/javascript">
-	$(document).ready(function() {
-		$('#tabela').DataTable({
-			"language": {
+	$(document).ready(function () {
+		var tableId = '#tabela';
+
+    // Verifica se a tabela já foi inicializada
+    if (!$.fn.dataTable.isDataTable(tableId)) {
+        $(tableId).DataTable({
+           "language": {
 				//"url" : '//cdn.datatables.net/plug-ins/1.13.2/i18n/pt-BR.json'
 			},
 			"ordering": false,
 			"stateSave": true
-		});
+        });
+    }
 
 
 		$('#total_itens').text('R$ <?= $total_valorF ?>');
@@ -601,40 +609,51 @@ HTML;
 
 
 	function deletarSelBaixar() {
-		var ids = $('#ids').val();
-		var id = ids.split("-");
+    const ids = $('#ids').val(); // Recupera os IDs
+    const idArray = ids.split("-").filter((id) => id); // Divide os IDs e remove entradas vazias
+    const promises = []; // Array para armazenar as promessas de cada requisição
 
-		for (i = 0; i < id.length - 1; i++) {
-			var novo_id = id[i];
-			$.ajax({
-				url: 'paginas/' + pag + "/baixar_multiplas.php",
-				method: 'POST',
-				data: {
-					novo_id
-				},
-				dataType: "html",
+    idArray.forEach((novo_id) => {
+        const promise = $.ajax({
+            url: 'paginas/' + pag + "/baixar_multiplas.php",
+            method: 'POST',
+            data: { novo_id },
+            dataType: "html",
+        });
 
-				success: function(result) {
-					//alert(result)
+        promises.push(promise); // Adiciona a promessa ao array
+    });
 
-				}
-			});
-		}
+    // Aguarda todas as requisições serem concluídas
+    Promise.all(promises)
+        .then((results) => {
+            // Verifica se todos os resultados foram bem-sucedidos
+            const allSuccess = results.every((result) => result.trim() === "Baixado com Sucesso");
 
-		setTimeout(() => {
-			buscar();
-			limparCampos();
-		}, 1000);
+            if (allSuccess) {
+                setTimeout(() => {
+                    alertsucesso("Todos os itens foram baixados com sucesso!");
+                    buscar();
+                    limparCampos();
+                }, 1000);
+            } else {
+                // Exibe erro para os itens que falharam
+                const errors = results.filter((result) => result.trim() !== "Baixado com Sucesso");
+                alertErro("Alguns itens não foram baixados: " + errors.join(", "));
+            }
+        })
+        .catch(() => {
+            // Trata falhas gerais nas requisições
+            alertErro("Ocorreu um erro ao processar as requisições.");
+        });
+}
 
-
-	}
 
 
 	function permissoes(id, nome) {
 
 		$('#id_permissoes').val(id);
 		$('#nome_permissoes').text(nome);
-
 		$('#modalPermissoes').modal('show');
 		listarPermissoes(id);
 	}
@@ -652,24 +671,26 @@ HTML;
 
 
 	function baixar(id, valor, descricao, pgto, taxa, multa, juros) {
+		 if (juros == 0 || juros == '') {
+      juros = '0,00';
+    }
+    if (multa == 0 || multa == '') {
+      multa = '0,00';
+    }
+    if (taxa == 0 || taxa == '') {
+      taxa = '0,00';
+    }
+
 		$('#id-baixar').val(id);
 		$('#descricao-baixar').text(descricao);
 		$('#valor-baixar').val(valor);
 		$('#saida-baixar').val(pgto).change();
 		$('#subtotal').val(valor);
-
-		mascara_moeda('valor-baixar');
-
-
-
 		$('#valor-juros').val(juros);
-		$('#valor-desconto').val('');
+		$('#valor-desconto').val('0,00');
 		$('#valor-multa').val(multa);
 		$('#valor-taxa').val(taxa);
 
-		mascara_moeda('valor-juros');
-		mascara_moeda('valor-multa');
-		mascara_moeda('valor-taxa');
 
 		totalizar()
 
@@ -679,7 +700,6 @@ HTML;
 
 
 	function mostrarResiduos(id) {
-
 		$.ajax({
 			url: 'paginas/' + pag + "/listar-residuos.php",
 			method: 'POST',
@@ -688,7 +708,7 @@ HTML;
 			},
 			dataType: "html",
 
-			success: function(result) {
+			success: function (result) {
 				$("#listar-residuos").html(result);
 			}
 		});
@@ -716,8 +736,9 @@ HTML;
 			},
 			dataType: "html",
 
-			success: function(result) {
-				alert(result);
+			success: function (result) {
+				alertCobrar(result);
+				
 			}
 		});
 	}
@@ -726,110 +747,123 @@ HTML;
 
 <script type="text/javascript">
 	function cancelarRec(id) {
-		//$('#mensagem-excluir').text('Excluindo...')
 
+$('body').removeClass('timer-alert');
+const swalWithBootstrapButtons = Swal.mixin({
+customClass: {
+	confirmButton: "btn btn-success",
+	cancelButton: "btn btn-danger me-1"
+},
+buttonsStyling: false
+});
 
-		$('body').removeClass('timer-alert');
-		swal({
-				title: "Deseja Cancelar as Recorrências?",
-				text: "Você não conseguirá recuperá-lo novamente!",
-				type: "error",
-				showCancelButton: true,
-				confirmButtonClass: "btn btn-danger",
-				confirmButtonText: "Sim, Excluir!",
-				closeOnConfirm: true
-
+swalWithBootstrapButtons.fire({
+title: "Deseja Cancelar as Recorrências?",
+text: "Você não conseguirá recuperá-lo novamente!",
+icon: "error",
+showCancelButton: true,
+confirmButtonText: "Sim, Baixar!",
+cancelButtonText: "Não, Cancelar!",
+reverseButtons: true
+}).then((result) => {
+if (result.isConfirmed) {
+	$.ajax({
+			url: 'paginas/' + pag + "/cancelar_recorrencia.php",
+			method: 'POST',
+			data: {
+				id
 			},
-			function() {
+			dataType: "html",
+			success: function (mensagem) {
+				if (mensagem.trim() == "Cancelado com Sucesso") {
+					alertsucesso(mensagem)
+					buscar();
+					limparCampos();
+				} else {
+					$('#mensagem-excluir').addClass('text-danger')
+					$('#mensagem-excluir').text(mensagem)
+				}
+			}
+		});
+	
+} else if (result.dismiss === Swal.DismissReason.cancel) {
+	swalWithBootstrapButtons.fire({
+		title: "Cancelado",
+		text: "Fecharei em 1 segundo.",
+		icon: "error", 
+		timer: 1000,
+		timerProgressBar: true,
+	});
+}
+});
+}
 
-				//swal("Excluído(a)!", "Seu arquivo imaginário foi excluído.", "success");
 
-
-				$.ajax({
-					url: 'paginas/' + pag + "/cancelar_recorrencia.php",
-					method: 'POST',
-					data: {
-						id
-					},
-					dataType: "html",
-
-					success: function(mensagem) {
-						if (mensagem.trim() == "Cancelado com Sucesso") {
-
-
-							listar();
-							limparCampos();
-						} else {
-							$('#mensagem-excluir').addClass('text-danger')
-							$('#mensagem-excluir').text(mensagem)
-						}
-					}
-				});
-			});
-
-	}
 
 	function excluirConta(id) {
-		//$('#mensagem-excluir').text('Excluindo...')
+		const swalWithBootstrapButtons = Swal.mixin({
+			customClass: {
+				confirmButton: "btn btn-success", // Adiciona margem à direita do botão "Sim, Excluir!"
+				cancelButton: "btn btn-danger me-1"
+			},
+			buttonsStyling: false
+		});
 
-
-		$('body').removeClass('timer-alert');
-		Swal.fire({
+		swalWithBootstrapButtons.fire({
 			title: "Deseja Excluir?",
 			text: "Você não conseguirá recuperá-lo novamente!",
-			icon: 'warning',
+			icon: "warning",
 			showCancelButton: true,
-			confirmButtonColor: '#d33', // Cor do botão de confirmação (vermelho)
-			cancelButtonColor: '#3085d6', // Cor do botão de cancelamento (azul)
 			confirmButtonText: "Sim, Excluir!",
-			cancelButtonText: "Cancel",
+			cancelButtonText: "Não, Cancelar!",
 			reverseButtons: true
 		}).then((result) => {
 			if (result.isConfirmed) {
-
-
+				// Realiza a requisição AJAX para excluir o item
 				$.ajax({
 					url: 'paginas/' + pag + "/excluir.php",
 					method: 'POST',
-					data: {
-						id
-					},
+					data: { id },
 					dataType: "html",
-
-					success: function(mensagem) {
-						if (mensagem.trim() == "Excluído com Sucesso") {
-
-							// Ação de exclusão aqui
-							Swal.fire({
-								title: 'Excluido com Sucesso!',
-								text: 'Fecharei em 1 segundo.',
-								icon: "success",
-								timer: 1000
-							})
-							//excluido();
-							buscar();
-							limparCampos();
-
-
-						} else {
-							$('#mensagem-excluir').addClass('text-danger')
-							$('#mensagem-excluir').text(mensagem)
-						}
+					success: function (mensagem) {
+						listar();
+						limparCampos();
+						// Exibe mensagem de sucesso após a exclusão
+						swalWithBootstrapButtons.fire({
+							title: mensagem,
+							text: 'Fecharei em 2 segundo.',
+							icon: "success",
+							timer: 2000,
+							timerProgressBar: true,
+							confirmButtonText: 'OK',
+						});
+					},
+					error: function () {
+						// Exibe mensagem de erro se a requisição falhar
+						swalWithBootstrapButtons.fire({
+							title: "Erro!",
+							text: mensagem,
+							icon: "error",
+							confirmButtonText: 'OK',
+						});
 					}
 				});
-
+			} else if (result.dismiss === Swal.DismissReason.cancel) {
+				swalWithBootstrapButtons.fire({
+					title: "Cancelado",
+					text: "Fecharei em 1 segundo.",
+					icon: "error",
+					timer: 1000,
+					timerProgressBar: true,
+				});
 			}
 		});
-
 	}
-
 
 
 
 	function selecionar(id) {
-
 		var ids = $('#ids').val();
-
 		if ($('#seletor-' + id).is(":checked") == true) {
 			var novo_id = ids + id + '-';
 			$('#ids').val(novo_id);
@@ -837,7 +871,6 @@ HTML;
 			var retirar = ids.replace(id + '-', '');
 			$('#ids').val(retirar);
 		}
-
 		var ids_final = $('#ids').val();
 		if (ids_final == "") {
 			$('#btn-deletar').hide();
@@ -850,50 +883,65 @@ HTML;
 
 
 	function deletarSel(id) {
-		//$('#mensagem-excluir').text('Excluindo...')
+		const swalWithBootstrapButtons = Swal.mixin({
+			customClass: {
+				confirmButton: "btn btn-success", // Adiciona margem à direita do botão "Sim, Excluir!"
+				cancelButton: "btn btn-danger me-1"
+			},
+			buttonsStyling: false
+		});
 
-		$('body').removeClass('timer-alert');
-		Swal.fire({
+		swalWithBootstrapButtons.fire({
 			title: "Deseja Excluir?",
 			text: "Você não conseguirá recuperá-lo novamente!",
-			icon: 'warning',
+			icon: "warning",
 			showCancelButton: true,
-			confirmButtonColor: '#d33', // Cor do botão de confirmação (vermelho)
-			cancelButtonColor: '#3085d6', // Cor do botão de cancelamento (azul)
 			confirmButtonText: "Sim, Excluir!",
-			cancelButtonText: "Cancel",
+			cancelButtonText: "Não, Cancelar!",
 			reverseButtons: true
 		}).then((result) => {
 			if (result.isConfirmed) {
-
-
-
-
+				// Realiza a requisição AJAX para excluir o item
 				var ids = $('#ids').val();
 				var id = ids.split("-");
 
 				for (i = 0; i < id.length - 1; i++) {
-					excluirMultiplos(id[i]);
+					excluirMultiplosContas(id[i]);
 				}
 
-				setTimeout(() => {
-					// Ação de exclusão aqui
-					Swal.fire({
-						title: 'Excluido com Sucesso!',
-						text: 'Fecharei em 1 segundo.',
-						icon: "success",
-						timer: 1000
-					})
+				
 
-					buscar();
-				}, 1000);
-
-				limparCampos();
-
-
+			} else if (result.dismiss === Swal.DismissReason.cancel) {
+				swalWithBootstrapButtons.fire({
+					title: "Cancelado",
+					text: "Fecharei em 1 segundo.",
+					icon: "error",
+					timer: 1000,
+					timerProgressBar: true,
+				});
 			}
 		});
+	}
 
+	function excluirMultiplosContas(id) {
+    //$('#mensagem-excluir').text('Excluindo...')
 
-	};
+    $.ajax({
+        url: 'paginas/' + pag + "/excluir.php",
+        method: 'POST',
+        data: { id },
+        dataType: "html",
+
+        success: function (mensagem) {
+            if (mensagem.trim() == "Excluído com Sucesso") {
+				alertexcluido(mensagem)
+                buscar();
+                limparCampos()
+            } else {
+                $('#mensagem-excluir').addClass('text-danger')
+                $('#mensagem-excluir').text(mensagem)
+            }
+        }
+    });
+}
 </script>

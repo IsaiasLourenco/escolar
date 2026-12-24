@@ -35,9 +35,6 @@ HTML;
 		$mostrar_home = $res[$i]['mostrar_home'];
 		$privado = $res[$i]['privado'];
 
-
-
-
 		$query2 = $pdo->query("SELECT * FROM usuarios where id = '$usuario'");
 		$res2 = $query2->fetchAll(PDO::FETCH_ASSOC);
 		if (@count($res2) > 0) {
@@ -49,8 +46,6 @@ HTML;
 		$dataF = implode('/', array_reverse(@explode('-', $data)));
 
 
-
-
 		if ($privado == 'Sim' and $usuario != $id_usuario) {
 			$priv = 'ocultar';
 		} else {
@@ -58,7 +53,6 @@ HTML;
 		}
 
 		$msg = str_replace('"', "**", $msg);
-
 		$msgF = mb_strimwidth($msg, 0, 50, "...");
 
 		echo <<<HTML
@@ -73,7 +67,7 @@ HTML;
 <td>
 	<a class="btn btn-info-light btn-sm" href="#" onclick="editar('{$id}','{$titulo}','{$usuario}','{$mostrar_home}','{$privado}')" title="Editar Dados"><i class="fa fa-edit"></i></a>
 
-	<a class="btn btn-warning-light btn-sm" href="#" onclick="mostrar('{$id}','{$titulo}','{$dataF}','{$nome_usuario}','{$mostrar_home}','{$privado}')" title="Mostrar Dados"><i class="fa fa-info-circle"></i></a>
+	<a class="btn btn-warning-light btn-sm" href="#" onclick="mostrar('{$id}','{$titulo}','{$dataF}','{$nome_usuario}','{$mostrar_home}','{$privado}')" title="Mostrar Dados"><i class="fa-regular fa-eye"></i></a>
 
 	<big><a href="#" class="btn btn-danger-light btn-sm" onclick="excluir('{$id}')" title="Excluir"><i class="fa fa-trash-can"></i></a></big>
 
@@ -103,7 +97,7 @@ HTML;
 
 
 <script type="text/javascript">
-	$(document).ready(function() {
+	$(document).ready(function () {
 		$('#tabela').DataTable({
 			"language": {
 				//"url" : '//cdn.datatables.net/plug-ins/1.13.2/i18n/pt-BR.json'
@@ -116,7 +110,32 @@ HTML;
 
 <script type="text/javascript">
 	function editar(id, titulo, usuario, mostrar_home, privado) {
+		// Obtém o texto do campo de anotação
+		var msg = $('#texto_anot_' + id).val();
 
+		// Substitui todas as ocorrências de '**' por '"'
+		msg = msg.replace(/\*\*/g, '"');
+
+		// Atualiza os campos do formulário
+		$('#titulo_inserir').text('Editar Registro');
+		$('#id').val(id);
+		$('#titulo').val(titulo);
+		$('#usuario').val(usuario);
+		$('#mostrar_home').val(mostrar_home);
+		$('#privado').val(privado);
+
+		// Atualiza o conteúdo do editor Quill
+		quill.root.innerHTML = msg; // Define o conteúdo no editor
+		// Sincroniza o conteúdo com o textarea oculto
+		document.getElementById('hiddenTextarea').value = msg;
+
+		// Mostra a aba de edição
+		$('#nav-tab button[data-bs-target="#nav-profile"]').tab('show');
+	}
+
+
+
+	function mostrar(id, titulo, data, usuario, mostrar_home, privado) {
 		var msg = $('#texto_anot_' + id).val();
 
 		for (let letra of msg) {
@@ -125,25 +144,6 @@ HTML;
 			}
 		}
 
-		$('#titulo_inserir').text('Editar Registro');
-
-		$('#id').val(id);
-		$('#titulo').val(titulo);
-		$('#usuario').val(usuario);
-		$('#mostrar_home').val(mostrar_home);
-		$('#privado').val(privado);
-		nicEditors.findEditor("area").setContent(msg);
-
-
-		$('#nav-tab button[data-bs-target="#nav-profile"]').tab('show');
-	}
-
-
-	function mostrar(id, titulo, data, usuario, mostrar_home, privado) {
-
-
-		var msg = $('#texto_anot_' + id).val();
-
 		$('#id_dados').text(id);
 		$('#titulo_dados').text(titulo);
 		$('#data_dados').text(data);
@@ -151,10 +151,7 @@ HTML;
 		$('#usuario_dados').text(usuario);
 		$('#mostrar_dados').text(mostrar_home);
 		$('#privado_dados').text(privado);
-
-
 		$('#modalDados').modal('show');
-
 	}
 
 
@@ -166,10 +163,12 @@ HTML;
 		$('#mostrar_home').val('Não').change();
 		$('#privado').val('Não').change();
 
-		nicEditors.findEditor("area").setContent('');
+		// Limpa o conteúdo do editor Quill
+		quill.root.innerHTML = '';
+		// Limpa os textareas ocultos
+		document.getElementById('hiddenTextarea').value = ''; // Limpa o primeiro textarea oculto
 
 		$('#ids').val('');
 		$('#btn-deletar').hide();
 	}
 </script>
-

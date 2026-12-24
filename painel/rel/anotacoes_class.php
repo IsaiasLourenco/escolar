@@ -36,7 +36,3 @@ $pdf->stream(
 	'lucro.pdf',
 	array("Attachment" => false)
 );
-
-
-
- ?>

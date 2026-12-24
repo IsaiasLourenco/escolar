@@ -25,9 +25,10 @@ if ($linhas == 0) {
 	<meta charset="UTF-8">
 	<meta name='viewport' content='width=device-width, initial-scale=1.0, user-scalable=0'>
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<meta name="Description" content="Fluxo Comunicação Inteligente">
-	<meta name="Author" content="Samuel Lima">
-	<meta name="Keywords" content="fluxo, comunicacao, inteligente, marketing, whatsapp" />
+	<meta name="Description" content="Sistemas de Hugo Vasconcelos Portal Hugo Cursos">
+	<meta name="Author" content="Hugo Vasconcelos">
+	<meta name="Keywords"
+		content="sistemas hugo vasconcelos, sistemas hugo, sistemas portal hugo cursos, portal hugocursos, sistemas com php8" />
 
 	<!-- TITLE -->
 	<title><?php echo $nome_sistema ?></title>
@@ -90,7 +91,8 @@ if ($linhas == 0) {
 							<div class="main-card-signin d-md-flex">
 								<div class="wd-100p">
 									<div class="d-flex mb-4 justify-content-center"><a href="index.php">
-											<img src="img/logo.png" class="sign-favicon" alt="logo" width="250px"></a></div>
+											<img src="img/logo.png" class="sign-favicon" alt="logo" width="250px"></a>
+									</div>
 									<div class="">
 										<div class="main-signup-header">
 
@@ -119,27 +121,31 @@ if ($linhas == 0) {
 															<div class="input-group-text">
 																<i class="fe fe-at-sign"></i>
 															</div>
-															<input type="text" class="form-control" name="usuario" id="usuario"
-																placeholder="Digite o Usuário" required="">
+															<input type="text" class="form-control" name="usuario"
+																id="usuario" placeholder="Digite o Usuário" required="">
 														</div>
 														<div class="form-group">
 															<label class="control-label">Senha</label>
 															<div class="input-group mb-4">
 																<div class="input-group-text">
-																	<span toggle="#password-field" class="fa fa-fw fa-eye  toggle-password"></span>
+																	<span toggle="#password-field"
+																		class="fas fa-eye  toggle-password"></span>
 																</div>
-																<input id="password-field" type="password" class="form-control" name="senha"
+																<input id="password-field" type="password"
+																	class="form-control" name="senha"
 																	placeholder="Digite sua Senha" required value="">
 															</div>
 														</div>
 
 														<div class="form-group" style="margin-left: 22px">
-															<span><input class="form-check-input" type="checkbox" value="Sim" name="salvar"
-																	id="salvar_acesso"></span>
-															<span class="control-label" style="margin-top:5px">Salvar Acesso</span>
+															<span><input class="form-check-input" type="checkbox"
+																	value="Sim" name="salvar" id="salvar_acesso"></span>
+															<span class="control-label" style="margin-top:5px">Salvar
+																Acesso</span>
 														</div>
 
-														<button class="btn btn-primary btn-block">Entrar no Sistema</button>
+														<button class="btn btn-primary btn-block">Entrar no
+															Sistema</button>
 
 													</form>
 
@@ -148,7 +154,8 @@ if ($linhas == 0) {
 
 											<div class="main-signin-footer text-center mt-3">
 
-												<p><a href="" class="mb-3" data-bs-toggle="modal" data-bs-target="#exampleModal">Esqueceu sua
+												<p><a href="" class="mb-3" data-bs-toggle="modal"
+														data-bs-target="#exampleModal">Esqueceu sua
 														Senha?</a></p>
 											</div>
 										</div>
@@ -179,15 +186,15 @@ if ($linhas == 0) {
 		<div class="modal-content">
 			<div class="modal-header bg-primary text-white">
 				<h5 class="modal-title" id="exampleModalLabel">Recuperar Senha</h5>
-				<button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"><span aria-hidden="true"
-						class="text-white">&times;</span></button>
+				<button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"><span
+						aria-hidden="true" class="text-white">&times;</span></button>
 
 			</div>
 			<form method="post" id="form-recuperar">
 				<div class="modal-body">
 					<label for="recipient-name" class="col-form-label">Email:</label>
-					<input placeholder="Digite seu Email" class="form-control" type="email" name="email" id="email-recuperar"
-						required>
+					<input placeholder="Digite seu Email" class="form-control" type="email" name="email"
+						id="email-recuperar" required>
 
 					<br>
 					<small>

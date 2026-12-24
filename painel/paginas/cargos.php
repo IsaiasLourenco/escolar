@@ -1,7 +1,7 @@
 <?php
 $pag = 'cargos';
 
-if (@$cargos == 'ocultar') {
+if (@$pag == 'ocultar') {
 	echo "<script>window.location='index'</script>";
 	exit();
 }
@@ -34,24 +34,20 @@ if (@$cargos == 'ocultar') {
 
 <input type="hidden" id="ids">
 
+<!-- MODAL PRINCIPAL -->
 <div class="modal fade" id="modalForm" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
 	<div class="modal-dialog ">
 		<div class="modal-content">
 			<div class="modal-header bg-primary text-white">
 				<h4 class="modal-title" id="exampleModalLabel"><span id="titulo_inserir"></span></h4>
-				<button id="btn-fechar" aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"><span
-						class="text-white" aria-hidden="true">&times;</span></button>
+				<button id="btn-fechar" aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"><span class="text-white" aria-hidden="true">&times;</span></button>
 			</div>
 			<form id="form">
 				<div class="modal-body">
-
-
-
 					<div class="row" style="margin-top: 20px">
 						<div class="col-md-8 mb-2 needs-validation was-validated">
 							<input type="text" class="form-control" id="nome" name="nome" placeholder="Digite o Cargo" required>
 						</div>
-
 						<div class="col-md-4">
 							<button id="btn_salvar" type="submit" class="btn btn-primary">Salvar<i class="fa fa-check ms-2"></i>
 							</button>
@@ -59,19 +55,13 @@ if (@$cargos == 'ocultar') {
 								<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Carregando...
 							</button>
 						</div>
-
-
 					</div>
-
-
 					<input type="hidden" class="form-control" id="id" name="id">
-
 					<br>
 					<small>
 						<div id="mensagem" align="center"></div>
 					</small>
 				</div>
-
 			</form>
 		</div>
 	</div>

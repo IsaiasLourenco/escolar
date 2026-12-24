@@ -147,7 +147,7 @@ if ($id == "") {
 		$mensagem_whatsapp .= '*Senha:* ' . $senha . ' %0A';
 		$mensagem_whatsapp .= '*Url Acesso:* ' . $url_sistema . ' %0A%0A';
 		$mensagem_whatsapp .= '_Após acessar seu painel, adicone uma foto e trocar a senha para uma de sua preferência!_';
-
+		$mensagem = $mensagem_whatsapp;
 		require('../../apis/texto.php');
 
 

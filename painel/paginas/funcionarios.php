@@ -12,14 +12,9 @@ if (@$funcionarios == 'ocultar') {
 	<div class="left-content mt-2">
 		<a class="btn ripple btn-primary text-white" onclick="inserir()" type="button"><i class="fe fe-user-plus me-1"></i>
 			Adicionar <?php echo ucfirst($pag); ?></a>
-
-
-
 		<big><a class="btn btn-danger" href="#" onclick="deletarSel()" title="Excluir" id="btn-deletar"
 				style="display:none"><i class="fe fe-trash-2"></i> Deletar</a></big>
-
 	</div>
-
 </div>
 
 
@@ -27,7 +22,6 @@ if (@$funcionarios == 'ocultar') {
 	<div class="col-lg-12">
 		<div class="card custom-card">
 			<div class="card-body" id="listar">
-
 			</div>
 		</div>
 	</div>
@@ -39,7 +33,7 @@ if (@$funcionarios == 'ocultar') {
 
 <!-- Modal Padrão -->
 <div class="modal fade" id="modalForm" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-	<div class="modal-dialog modal-lg">
+	<div class="modal-dialog modal-xl">
 		<div class="modal-content">
 			<div class="modal-header bg-primary text-white">
 				<h4 class="modal-title" id="exampleModalLabel"><span id="titulo_inserir"></span></h4>
@@ -48,32 +42,33 @@ if (@$funcionarios == 'ocultar') {
 			</div>
 			<form id="form">
 				<div class="modal-body">
-
-
 					<div class="row">
 						<div class="col-md-6 mb-2 needs-validation was-validated">
 							<label>Nome <span class="text-danger" style="font-size: 9px">(Obrigatório)</span></label>
 							<input type="text" class="form-control" id="nome" name="nome" placeholder="Digite o Nome" required>
 						</div>
-
-						<div class="col-md-6 mb-2">
+						<div class="col-md-6 mb-2 col-6">
 							<label>Email <span class="text-danger" style="font-size: 9px">(Obrigatório)</span></label>
-							<input type="email" class="form-control" id="email" name="email" placeholder="Digite o Email" required>
+							<div class="input-group mb-3">
+								<div class="input-group-prepend">
+									<span class="input-group-text"><i class="fa-regular fa-envelope"></i></span>
+								</div>
+								<input type="email" class="form-control" name="email" id="email" required
+									placeholder="exemplo@gmail.com">
+							</div>
 						</div>
-
-
 					</div>
-
-
 					<div class="row">
-
-						<div class="col-md-3 mb-2 col-6 needs-validation was-validated">
+					<div class="col-md-3 mb-2 col-6">
 							<label>Telefone <span class="text-danger" style="font-size: 9px">(Obrigatório)</span></label>
-							<input type="text" class="form-control" id="telefone" name="telefone" placeholder="Digite o Telefone"
-								required>
+							<div class="input-group mb-3">
+								<div class="input-group-prepend">
+									<span class="input-group-text"><i class="fa-solid fa-phone"></i></span>
+								</div>
+								<input type="text" class="form-control" name="telefone" id="telefone"
+									onkeyup="verificarTelefone('telefone', this.value)" placeholder="(00) 00000-0000" required>
+							</div>
 						</div>
-
-
 						<div class="col-md-3 mb-2 col-6">
 							<label>Cargo</label>
 							<select class="form-select" name="nivel" id="nivel">
@@ -88,14 +83,16 @@ if (@$funcionarios == 'ocultar') {
 								} ?>
 							</select>
 						</div>
-
-
-
-						<div class="col-md-3 mb-2">
+						<div class="col-md-3 mb-2 col-6">
 							<label>Data Nascimento</label>
-							<input type="date" class="form-control" id="data_nasc" name="data_nasc" placeholder="">
+							<div class="input-group mb-3">
+								<div class="input-group-prepend">
+									<span class="input-group-text"><i class="fa-regular fa-calendar"></i></span>
+								</div>
+								<input type="date" name="data_nasc" id="data_nasc" class="form-control"
+									value="">
+							</div>
 						</div>
-
 						<div class="col-md-3 mb-2">
 							<label>Acessar Painel</label>
 							<select class="form-select" id="acessar_painel" name="acessar_painel">
@@ -103,18 +100,12 @@ if (@$funcionarios == 'ocultar') {
 								<option value="Não">Não</option>
 							</select>
 						</div>
-
-
-
 					</div>
-
 					<div class="row">
-
 						<div class="col-md-3 mb-2 col-6">
 							<label>CPF</label>
 							<input type="text" class="form-control" id="cpf" name="cpf" placeholder="Digite o CPF">
 						</div>
-
 						<div class="col-md-3 mb-2">
 							<label>Tipo de Chave</label>
 							<select class="form-select" id="tipo_chave" name="tipo_chave">
@@ -126,28 +117,21 @@ if (@$funcionarios == 'ocultar') {
 								<option value="E-mail">E-mail</option>
 							</select>
 						</div>
-
 						<div class="col-md-6 mb-2 ">
 							<label>Chave Pix</label>
 							<input type="text" class="form-control" id="pix" name="pix" placeholder="Chave Pix">
 						</div>
-
-
 					</div>
-
 					<div class="row">
-
 						<div class="col-md-2 mb-2">
 							<label>CEP</label>
 							<input type="text" class="form-control" id="cep" name="cep" placeholder="CEP"
 								onblur="pesquisacep(this.value);">
 						</div>
-
 						<div class="col-md-5 mb-2">
 							<label>Rua</label>
 							<input type="text" class="form-control" id="endereco" name="endereco" placeholder="Ex. Rua Central">
 						</div>
-
 						<div class="col-md-2 mb-2">
 							<label>Número</label>
 							<input type="text" class="form-control" id="numero" name="numero" placeholder="1500">
@@ -156,23 +140,16 @@ if (@$funcionarios == 'ocultar') {
 							<label>Complemento</label>
 							<input type="text" class="form-control" id="complemento" name="complemento" placeholder="Bloco B AP 104">
 						</div>
-
-
 					</div>
-
-
 					<div class="row">
-
 						<div class="col-md-4 mb-2">
 							<label>Bairro</label>
 							<input type="text" class="form-control" id="bairro" name="bairro" placeholder="Bairro">
 						</div>
-
 						<div class="col-md-5 mb-2">
 							<label>Cidade</label>
 							<input type="text" class="form-control" id="cidade" name="cidade" placeholder="Cidade">
 						</div>
-
 						<div class="col-md-3 mb-2">
 							<label>Estado</label>
 							<select class="form-select" id="estado" name="estado">
@@ -207,30 +184,17 @@ if (@$funcionarios == 'ocultar') {
 								<option value="EX">Estrangeiro</option>
 							</select>
 						</div>
-
-
 					</div>
-
-
 						<div class="row">
 						<div class="col-md-8 mb-3">
 							<label>Foto</label>
 							<input type="file" class="form-control" id="foto" name="foto" value="" onchange="carregarImg()">
 						</div>
-
 						<div class="col-md-4 mb-3">
 							<img src="images/sem-foto.jpg" width="80px" id="target">
-
 						</div>
-
-
 					</div>
-
-
-
-
 					<input type="hidden" class="form-control" id="id" name="id">
-
 					<br>
 					<small>
 						<div id="mensagem" align="center"></div>
@@ -262,13 +226,8 @@ if (@$funcionarios == 'ocultar') {
 				<button id="btn-fechar-dados" aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"><span
 						class="text-white" aria-hidden="true">&times;</span></button>
 			</div>
-
 			<div class="modal-body">
-
-
 				<div class="row">
-
-
 					<div class="col-md-8">
 						<div class="tile">
 							<div class="table-responsive">
@@ -277,112 +236,78 @@ if (@$funcionarios == 'ocultar') {
 										<td style="width: 30%" class="bg-primary text-white">Telefone</td>
 										<td><span id="telefone_dados"></span></td>
 									</tr>
-
 									<tr>
 										<td class="bg-primary text-white">Email</td>
 										<td><span id="email_dados"></span></td>
 									</tr>
-
 									<tr>
 										<td class="bg-primary text-white w_150">Cargo</td>
 										<td><span id="nivel_dados"></span></td>
 									</tr>
-
 									<tr>
 										<td class="bg-primary text-white w_150">Ativo</td>
 										<td><span id="ativo_dados"></span></td>
 									</tr>
-
 									<tr>
 										<td class="bg-primary text-white w_150">Data Cadastro</td>
 										<td><span id="data_dados"></span></td>
 									</tr>
-
-
 									<tr>
 										<td class="bg-primary text-white w_150">Chave Pix</td>
 										<td><span id="pix_dados"></span></td>
 									</tr>
-
 									<tr>
 										<td class="bg-primary text-white w_150">Acessar Painel</td>
 										<td><span id="acessar_painel_dados"></span></td>
 									</tr>
-
 									<tr>
 										<td  class="bg-primary text-white w_150">Rua</td>
 										<td><span id="endereco_dados"></span></td>
 									</tr>
-
 									<tr>
 										<td class="bg-primary text-white w_150">Número</td>
 										<td><span id="numero_dados"></span></td>
 									</tr>
-
 									<tr>
 										<td class="bg-primary text-white w_150">Complemento</td>
 										<td><span id="complemento_dados"></span></td>
 									</tr>
-
-
 									<tr>
 										<td class="bg-primary text-white w_150">Bairro</td>
 										<td><span id="bairro_dados"></span></td>
 									</tr>
-
 									<tr>
 										<td class="bg-primary text-white w_150">Cidade</td>
 										<td><span id="cidade_dados"></span></td>
 									</tr>
-
 									<tr>
 										<td class="bg-primary text-white w_150">Estado</td>
 										<td><span id="estado_dados"></span></td>
 									</tr>
-
 									<tr>
 										<td class="bg-primary text-white w_150">CEP</td>
 										<td><span id="cep_dados"></span></td>
 									</tr>
-
-
-
-
-
 								</table>
 							</div>
 						</div>
 					</div>
-
 					<div class="col-md-4">
 						<div class="tile">
 							<div class="table-responsive">
 								<table id="" class="text-left table table-bordered">
-
-
 									<tr>
 										<td align="center"><img src="" id="foto_dados" width="200px"></td>
 									</tr>
-
 								</table>
 							</div>
 						</div>
 					</div>
-
-
 				</div>
-
-
-
-
-
 			</div>
-
 		</div>
 	</div>
 </div>
-
-
 
 
 
@@ -397,7 +322,6 @@ if (@$funcionarios == 'ocultar') {
 			</div>
 			<form id="form-arquivos" method="post">
 				<div class="modal-body">
-
 					<div class="row">
 						<div class="col-md-8">
 							<div class="form-group">
@@ -411,107 +335,33 @@ if (@$funcionarios == 'ocultar') {
 								<img src="images/arquivos/sem-foto.png" width="60px" id="target-arquivos">
 							</div>
 						</div>
-
-
-
-
 					</div>
-
 					<div class="row">
 						<div class="col-md-8">
 							<input type="text" class="form-control" name="nome-arq" id="nome-arq" placeholder="Nome do Arquivo * "
 								required>
 						</div>
-
 						<div class="col-md-4">
-							<button type="submit" class="btn btn-primary">Inserir<i class="fa-solid fa-check ms-2"></i></button>
+							<button id="btn_inserir" type="submit" class="btn btn-primary">Inserir <i class="fa-solid fa-check ms-2"></i></button>
+							<button class="btn btn-primary" type="button" id="btn_carregando_inserir" style="display: none">
+								<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Inserindo...
+							</button>
 						</div>
 					</div>
-
 					<hr>
-
 					<small>
 						<div id="listar-arquivos"></div>
 					</small>
-
 					<br>
 					<small>
 						<div align="center" id="mensagem-arquivo"></div>
 					</small>
-
 					<input type="hidden" class="form-control" name="id-arquivo" id="id-arquivo">
-
-
 				</div>
 			</form>
 		</div>
 	</div>
-</div>
 
-
-
-
-
-
-
-
-<script type="text/javascript">var pag = "<?= $pag ?>"</script>
-<script src="js/ajax.js"></script>
-
-
-
-
-<script type="text/javascript">
-	$("#form-arquivos").submit(function () {
-		event.preventDefault();
-		var formData = new FormData(this);
-
-		$.ajax({
-			url: 'paginas/' + pag + "/arquivos.php",
-			type: 'POST',
-			data: formData,
-
-			success: function (mensagem) {
-				$('#mensagem-arquivo').text('');
-				$('#mensagem-arquivo').removeClass()
-				if (mensagem.trim() == "Inserido com Sucesso") {
-					//$('#btn-fechar-arquivos').click();
-					$('#nome-arq').val('');
-					$('#arquivo_conta').val('');
-					$('#target-arquivos').attr('src', 'images/arquivos/sem-foto.png');
-					listarArquivos();
-				} else {
-					$('#mensagem-arquivo').addClass('text-danger')
-					$('#mensagem-arquivo').text(mensagem)
-				}
-
-			},
-
-			cache: false,
-			contentType: false,
-			processData: false,
-
-		});
-
-	});
-</script>
-
-<script type="text/javascript">
-	function listarArquivos() {
-		var id = $('#id-arquivo').val();
-		$.ajax({
-			url: 'paginas/' + pag + "/listar-arquivos.php",
-			method: 'POST',
-			data: { id },
-			dataType: "text",
-
-			success: function (result) {
-				$("#listar-arquivos").html(result);
-			}
-		});
-	}
-
-</script>
 
 
 
@@ -661,3 +511,7 @@ if (@$funcionarios == 'ocultar') {
 	};
 
 </script>
+
+
+<script type="text/javascript">var pag = "<?= $pag ?>"</script>
+<script src="js/ajax.js"></script>

@@ -31,6 +31,8 @@ $id_ref = $res[0]['id_ref'];
 $hash = $res[0]['hash'];
 
 
+
+
 if ($hash != "") {
 	require("../../apis/cancelar_agendamento.php");
 }

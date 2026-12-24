@@ -214,24 +214,16 @@ if (@$home == 'ocultar') {
 
 <div class="mt-4 justify-content-between">
 
-
 	<?php if ($ativo_sistema == '') { ?>
-
 		<div style="background: #ffc341; color:#3e3e3e; padding:10px; font-size:14px; margin-bottom:10px">
-
 			<div><i class="fa fa-info-circle"></i> <b>Aviso: </b> Prezado Cliente, não identificamos o pagamento de sua última
 				mensalidade, entre em contato conosco o mais rápido possivel para regularizar o pagamento, caso contário seu
 				acesso ao sistema será desativado.</div>
-
 		</div>
-
 	<?php } ?>
 
 
-
-
 	<div class="row">
-
 		<div class="col-xl-3 col-lg-12 col-md-6 col-xs-12">
 			<div class="card sales-card"
 				style="box-shadow: 2px 2px 0px 0px rgba(0, 0, 0, 0.1); height:130px; border-radius: 10px;">
@@ -253,18 +245,14 @@ if (@$home == 'ocultar') {
 							</div>
 						</div>
 						<div class="col-4">
-
-							<div class=" zoom circle-icon iconBgSusses text-center align-self-center overflow-hidden">
+							<div class=" zoom circle-icon iconBgRoxo text-center align-self-center overflow-hidden ">
 								<i class="fe fe-user tx-16 text-white"></i>
 							</div>
-
 						</div>
 					</div>
 				</a>
 			</div>
 		</div>
-
-
 		<div class="col-xl-3 col-lg-12 col-md-6 col-xs-12">
 			<div class="card sales-card"
 				style="box-shadow: 2px 2px 0px 0px rgba(0, 0, 0, 0.1); height:130px; border-radius: 10px">
@@ -286,11 +274,9 @@ if (@$home == 'ocultar') {
 							</div>
 						</div>
 						<div class="col-4">
-
 							<div class="zoom circle-icon iconBgDanger text-center align-self-center overflow-hidden">
 								<i class="bi bi-currency-dollar tx-16 text-white"></i>
 							</div>
-
 						</div>
 					</div>
 				</a>
@@ -313,22 +299,18 @@ if (@$home == 'ocultar') {
 									<p class="mb-0 tx-12 text-muted">Receb. Vencidas<i class="fa fa-caret-up mx-1 text-success"></i>
 										<span class="iconSusses tx-11"><?php echo $contas_receber_vencidas ?></span>
 									</p>
-
 								</div>
 							</div>
 						</div>
 						<div class="col-4">
-
 							<div class=" zoom circle-icon iconBgSusses text-center align-self-center overflow-hidden">
 								<i class="bi bi-currency-dollar tx-16 text-white"></i>
 							</div>
-
 						</div>
 					</div>
 				</a>
 			</div>
 		</div>
-
 		<div class="col-xl-3 col-lg-12 col-md-6 col-xs-12">
 			<div class="card sales-card"
 				style="box-shadow: 2px 2px 0px 0px rgba(0, 0, 0, 0.1); height:130px; border-radius: 10px">
@@ -348,16 +330,13 @@ if (@$home == 'ocultar') {
 										<span class="iconHome tx-11 <?php echo $classe_saldo ?> tx-11">R$
 											<?php echo $total_saldo_diaF ?></span>
 									</p>
-
 								</div>
 							</div>
 						</div>
 						<div class="col-4">
-
 							<div class=" zoom circle-icon text-center align-self-center overflow-hidden <?php echo $classe_saldo2 ?>">
 								<i class="bi bi-currency-dollar tx-16 text-white"></i>
 							</div>
-
 						</div>
 					</div>
 				</a>
@@ -383,16 +362,14 @@ if (@$home == 'ocultar') {
 <div class='row'>
 	
 	<thead style="margin-bottom: 50px"> 
-		
-		
+
 			<div class="col-xl-12" style="margin-bottom: -17px">
 			<div class="card sales-card border border-dark" style="box-shadow: 2px 2px 0px 0px rgba(0, 0, 0, 0.2);">
-			
+
 
 <div  style="text-align:center; font-size: 20px; padding: 4px"><strong>PAINEL DE INFORMAÇÕES</strong> </div>
 				
 			</div>
-
 
 	</div>
 
@@ -435,19 +412,11 @@ HTML;
 <div style="font-size: 12px; padding: 4px"><b>{$titulo}:</b> {$msg}</div>
 				
 			</div>
-
-
 	</div>
-
-
 </tr>
 HTML;
-
 		}
-
 	}
-
-
 
 
 	echo <<<HTML
@@ -456,12 +425,8 @@ HTML;
 
 HTML;
 	?>
-	
-	
+
 	<!-- ################################ FIM PAINEL DE INFORMAÇÕES ###################################### -->
-
-
-
 
 	<div class="card custom-card overflow-hidden ocultar_mobile">
 		<div class="card-header border-bottom-0">
@@ -488,7 +453,6 @@ HTML;
 		<a href="tarefas">
 			<div class="card sales-card " style="box-shadow: 2px 2px 0px 0px rgba(0, 0, 0, 0.1);">
 				<div class="row">
-
 					<div class="col-8">
 						<div class="ps-4 pt-4 pe-3 pb-4">
 							<div class="">
@@ -500,15 +464,12 @@ HTML;
 								</div>
 								<p class="mb-0 tx-12 text-muted">Pendentes Hoje<i class="fa fa-caret-up mx-2 text-success"></i>
 									<span class="text-success font-weight-semibold"> <?php echo $tarefas_agendadas_hoje ?></span>
-
 									<span style="margin-left: 20px">Tarefas Atrasadas<i class="fa fa-caret-down mx-2 text-danger"></i>
 										<span class="text-danger font-weight-semibold"> <?php echo $tarefas_atrasadas ?></span></span>
 								</p>
-
 							</div>
 						</div>
 					</div>
-
 					<div class="col-4">
 						<div class="circle-icon bg-primary-transparent text-center align-self-center overflow-hidden">
 							<i class="fe fe-shopping-bag tx-16 text-primary"></i>
@@ -518,9 +479,6 @@ HTML;
 			</div>
 		</a>
 	</div>
-
-
-
 	<div class="col-xl-6 col-lg-12 col-md-6 col-xs-12">
 		<div class="card sales-card" style="box-shadow: 2px 2px 0px 0px rgba(0, 0, 0, 0.1);">
 			<div class="row">

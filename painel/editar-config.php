@@ -1,4 +1,4 @@
-<?php 
+<?php
 $tabela = 'config';
 require_once("../conexao.php");
 
@@ -14,7 +14,7 @@ $assinatura_recibo = $_POST['assinatura_recibo'];
 $impressao_automatica = $_POST['impressao_automatica'];
 $cnpj_sistema = $_POST['cnpj_sistema'];
 $entrar_automatico = $_POST['entrar_automatico'];
-$mostrar_preloader = $_POST['mostrar_preloader'];
+
 $ocultar_mobile = $_POST['ocultar_mobile'];
 $api_whatsapp = $_POST['api_whatsapp'];
 $token_whatsapp = $_POST['token_whatsapp'];
@@ -31,12 +31,12 @@ $juros_atraso = str_replace('%', '', $juros_atraso);
 
 //foto logo
 $caminho = '../img/logo.png';
-$imagem_temp = @$_FILES['foto-logo']['tmp_name']; 
+$imagem_temp = @$_FILES['foto-logo']['tmp_name'];
 
 if(@$_FILES['foto-logo']['name'] != ""){
-	$ext = pathinfo($_FILES['foto-logo']['name'], PATHINFO_EXTENSION);   
-	if($ext == 'png' || $ext == 'PNG'){ 	
-				
+	$ext = pathinfo($_FILES['foto-logo']['name'], PATHINFO_EXTENSION);
+	if($ext == 'png' || $ext == 'PNG'){
+
 		move_uploaded_file($imagem_temp, $caminho);
 	}else{
 		echo 'Extensão de Imagem não permitida!';
@@ -47,12 +47,12 @@ if(@$_FILES['foto-logo']['name'] != ""){
 
 //foto logo rel
 $caminho = '../img/logo.jpg';
-$imagem_temp = @$_FILES['foto-logo-rel']['tmp_name']; 
+$imagem_temp = @$_FILES['foto-logo-rel']['tmp_name'];
 
 if(@$_FILES['foto-logo-rel']['name'] != ""){
-	$ext = pathinfo(@$_FILES['foto-logo-rel']['name'], PATHINFO_EXTENSION);   
-	if($ext == 'jpg' || $ext == 'JPG'){ 	
-			
+	$ext = pathinfo(@$_FILES['foto-logo-rel']['name'], PATHINFO_EXTENSION);
+	if($ext == 'jpg' || $ext == 'JPG'){
+
 		move_uploaded_file($imagem_temp, $caminho);
 	}else{
 		echo 'Extensão de Imagem não permitida!';
@@ -63,12 +63,12 @@ if(@$_FILES['foto-logo-rel']['name'] != ""){
 
 //foto icone
 $caminho = '../img/icone.png';
-$imagem_temp = @$_FILES['foto-icone']['tmp_name']; 
+$imagem_temp = @$_FILES['foto-icone']['tmp_name'];
 
 if(@$_FILES['foto-icone']['name'] != ""){
-	$ext = pathinfo(@$_FILES['foto-icone']['name'], PATHINFO_EXTENSION);   
-	if($ext == 'png' || $ext == 'png'){ 	
-			
+	$ext = pathinfo(@$_FILES['foto-icone']['name'], PATHINFO_EXTENSION);
+	if($ext == 'png' || $ext == 'png'){
+
 		move_uploaded_file($imagem_temp, $caminho);
 	}else{
 		echo 'Extensão de Imagem não permitida!';
@@ -79,12 +79,12 @@ if(@$_FILES['foto-icone']['name'] != ""){
 
 //foto ass
 $caminho = '../img/assinatura.jpg';
-$imagem_temp = @$_FILES['assinatura_rel']['tmp_name']; 
+$imagem_temp = @$_FILES['assinatura_rel']['tmp_name'];
 
 if(@$_FILES['assinatura_rel']['name'] != ""){
-	$ext = pathinfo(@$_FILES['assinatura_rel']['name'], PATHINFO_EXTENSION);   
-	if($ext == 'jpg' || $ext == 'JPG'){ 	
-			
+	$ext = pathinfo(@$_FILES['assinatura_rel']['name'], PATHINFO_EXTENSION);
+	if($ext == 'jpg' || $ext == 'JPG'){
+
 		move_uploaded_file($imagem_temp, $caminho);
 	}else{
 		echo 'Extensão de Imagem não permitida!';
@@ -95,12 +95,12 @@ if(@$_FILES['assinatura_rel']['name'] != ""){
 
 //foto painel
 $caminho = '../img/foto-painel.png';
-$imagem_temp = @$_FILES['foto-painel']['tmp_name']; 
+$imagem_temp = @$_FILES['foto-painel']['tmp_name'];
 
 if(@$_FILES['foto-painel']['name'] != ""){
-	$ext = pathinfo(@$_FILES['foto-painel']['name'], PATHINFO_EXTENSION);   
-	if($ext == 'png' || $ext == 'PNG'){ 	
-			
+	$ext = pathinfo(@$_FILES['foto-painel']['name'], PATHINFO_EXTENSION);
+	if($ext == 'png' || $ext == 'PNG'){
+
 		move_uploaded_file($imagem_temp, $caminho);
 	}else{
 		echo 'Extensão de Imagem não permitida!';
@@ -123,7 +123,7 @@ $query->bindValue(":assinatura_recibo", "$assinatura_recibo");
 $query->bindValue(":impressao_automatica", "$impressao_automatica");
 $query->bindValue(":cnpj_sistema", "$cnpj_sistema");
 $query->bindValue(":entrar_automatico", "$entrar_automatico");
-$query->bindValue(":mostrar_preloader", "$mostrar_preloader");
+
 $query->bindValue(":ocultar_mobile", "$ocultar_mobile");
 $query->bindValue(":token_whatsapp", "$token_whatsapp");
 $query->bindValue(":instancia_whatsapp", "$instancia_whatsapp");

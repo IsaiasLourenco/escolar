@@ -14,18 +14,11 @@ if (@$clientes == 'ocultar') {
 	<div class="left-content mt-2">
 		<a class="btn ripple btn-primary text-white" onclick="inserir()" type="button"><i class="fe fe-user-plus me-1"></i>
 			Adicionar <?php echo ucfirst($pag); ?></a>
-
-
 		<a style="position:absolute; right:40px;" href="rel/excel_clientes.php" type="button"
 			class="btn btn-success ocultar_mobile_app" target="_blank"><span class="fa fa-file-excel-o"></span> Exportar</a>
-
 		<a class="btn btn-danger" href="#" onclick="deletarSel()" title="Excluir" id="btn-deletar"
 			style="display:none"><i class="fe fe-trash-2"></i> Deletar</a>
-
-
-
 	</div>
-
 </div>
 
 
@@ -33,7 +26,6 @@ if (@$clientes == 'ocultar') {
 	<div class="col-lg-12">
 		<div class="card custom-card">
 			<div class="card-body" id="listar">
-
 			</div>
 		</div>
 	</div>
@@ -44,7 +36,7 @@ if (@$clientes == 'ocultar') {
 
 <!-- Modal Cliente -->
 <div class="modal fade" id="modalForm" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-	<div class="modal-dialog modal-lg">
+	<div class="modal-dialog modal-xl">
 		<div class="modal-content">
 			<div class="modal-header bg-primary text-white">
 				<h4 class="modal-title" id="exampleModalLabel"><span id="titulo_inserir"></span></h4>
@@ -53,8 +45,6 @@ if (@$clientes == 'ocultar') {
 			</div>
 			<form id="form">
 				<div class="modal-body ">
-
-
 					<div class="row">
 						<div class="col-md-6 mb-2 col-6 needs-validation was-validated">
 							<label>Nome <span class="text-danger" style="font-size: 9px">(Obrigatório)</span></label>
@@ -63,24 +53,28 @@ if (@$clientes == 'ocultar') {
 									value="This is input">
 							</div>
 						</div>
-
-						<div class="col-md-3 col-6">
+						<div class="col-md-3 mb-2 col-6">
 							<label>Telefone</label>
-							<input type="text" class="form-control" id="telefone" name="telefone" placeholder="Digite o Telefone">
+							<div class="input-group mb-3">
+								<div class="input-group-prepend">
+									<span class="input-group-text"><i class="fa-solid fa-phone"></i></span>
+								</div>
+								<input type="text" class="form-control" name="telefone" id="telefone"
+									onkeyup="verificarTelefone('telefone', this.value)" placeholder="(00) 00000-0000">
+							</div>
 						</div>
-
-						<div class="col-md-3 mb-2">
-							<label>Nascimento</label>
-							<input type="date" class="form-control" id="data_nasc" name="data_nasc" placeholder="">
+						<div class="col-md-3 mb-2 col-6">
+							<label>Data Nascimento</label>
+							<div class="input-group mb-3">
+								<div class="input-group-prepend">
+									<span class="input-group-text"><i class="fa-regular fa-calendar"></i></span>
+								</div>
+								<input type="date" name="data_nasc" id="data_nasc" class="form-control"
+									value="">
+							</div>
 						</div>
-
-
 					</div>
-
-
-
 					<div class="row">
-
 						<div class="col-md-3 mb-2 col-6">
 							<label>Pessoa</label>
 							<select name="tipo_pessoa" id="tipo_pessoa" class="form-select" onchange="mudarPessoa()">
@@ -88,68 +82,53 @@ if (@$clientes == 'ocultar') {
 								<option value="Jurídica">Jurídica</option>
 							</select>
 						</div>
-
 						<div class="col-md-3 mb-2 col-6">
 							<label>CPF / CNPJ</label>
 							<input type="text" class="form-control" id="cpf" name="cpf" placeholder="CPF">
 						</div>
-
 						<div class="col-md-1 col-1" style="margin-top: 28px; margin-left: -10px">
 							<a title="Buscar CNPJ" class="btn btn-primary" href="#" onclick="buscarCNPJ()" class="btn btn-primary"> <i
 									class="bi bi-search"></i> </a>
 						</div>
-
-
-
-						<div class="col-md-5">
-							<label>Email</label>
-							<input type="email" class="form-control" id="email" name="email" placeholder="Digite o Email">
+						<div class="col-md-5 mb-2 col-6 needs-validation was-validated">
+							<label>Email <span class="text-danger" style="font-size: 9px">(Obrigatório)</span></label>
+							<div class="input-group mb-3">
+								<div class="input-group-prepend">
+									<span class="input-group-text"><i class="fa-regular fa-envelope"></i></span>
+								</div>
+								<input type="email" class="form-control" name="email" id="email" required
+									placeholder="exemplo@gmail.com">
+							</div>
 						</div>
-
-
 					</div>
-
 					<div class="row">
-
 						<div class="col-md-2 mb-2">
 							<label>CEP</label>
 							<input type="text" class="form-control" id="cep" name="cep" placeholder="Digite o CEP"
 								onblur="pesquisacep(this.value);">
 						</div>
-
-
-
 						<div class="col-md-5 mb-2">
 							<label>Rua</label>
 							<input type="text" class="form-control" id="endereco" name="endereco" placeholder="Ex. Rua Central">
 						</div>
-
 						<div class="col-md-2 mb-2">
 							<label>Número</label>
 							<input type="text" class="form-control" id="numero" name="numero" placeholder="1500">
 						</div>
-
 						<div class="col-md-3 mb-2">
 							<label>Complemento</label>
 							<input type="text" class="form-control" id="complemento" name="complemento" placeholder="Bloco B AP 104">
 						</div>
-
-
 					</div>
-
-
 					<div class="row">
-
 						<div class="col-md-4 mb-2">
 							<label>Bairro</label>
 							<input type="text" class="form-control" id="bairro" name="bairro" placeholder="Bairro">
 						</div>
-
 						<div class="col-md-5 mb-2">
 							<label>Cidade</label>
 							<input type="text" class="form-control" id="cidade" name="cidade" placeholder="Cidade">
 						</div>
-
 						<div class="col-md-3 mb-2">
 							<label>Estado</label>
 							<select class="form-select" id="estado" name="estado">
@@ -184,13 +163,8 @@ if (@$clientes == 'ocultar') {
 								<option value="EX">Estrangeiro</option>
 							</select>
 						</div>
-
-
 					</div>
-
-
 					<input type="hidden" class="form-control" id="id" name="id">
-
 					<br>
 					<small>
 						<div id="mensagem" align="center"></div>
@@ -199,11 +173,9 @@ if (@$clientes == 'ocultar') {
 				<div class="modal-footer">
 					<button type="submit" id="btn_salvar" class="btn btn-primary" value="">Salvar<i
 							class="fa fa-check ms-2"></i></button>
-
 					<button class="btn btn-primary" type="button" id="btn_carregando">
 						<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Carregando...
 					</button>
-
 				</div>
 			</form>
 		</div>
@@ -222,23 +194,17 @@ if (@$clientes == 'ocultar') {
 				<button id="btn-fechar-dados" aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"><span
 						class="text-white" aria-hidden="true">&times;</span></button>
 			</div>
-
 			<div class="modal-body">
 				<small>
-
 					<div class="row">
-
 						<div class="col-md-12">
 							<div class="tile">
 								<div class="table-responsive">
 									<table id="" class="text-left table table-bordered">
-
-
 										<tr>
 											<td style="width: 20%" class="bg-primary text-white">Telefone</td>
 											<td><span id="telefone_dados"></span></td>
 										</tr>
-
 										<tr>
 											<td class="bg-primary text-white w_150">Pessoa</td>
 											<td><span id="pessoa_dados"></span></td>
@@ -247,7 +213,6 @@ if (@$clientes == 'ocultar') {
 											<td class="bg-primary text-white w_150">CPF / CNPJ</td>
 											<td><span id="cpf_dados"></span></td>
 										</tr>
-
 										<tr>
 											<td class="bg-primary text-white w_150">Data Cadastro</td>
 											<td><span id="data_dados"></span></td>
@@ -256,64 +221,45 @@ if (@$clientes == 'ocultar') {
 											<td class="bg-primary text-white w_150">Data Nascimento</td>
 											<td><span id="data_nasc_dados"></span></td>
 										</tr>
-
 										<tr>
 											<td class="bg-primary text-white w_150">Rua</td>
 											<td><span id="endereco_dados"></span></td>
 										</tr>
-
-
 										<tr>
 											<td style="width: 25%" class="bg-primary text-white w_150">Número</td>
 											<td><span id="numero_dados"></span></td>
 										</tr>
-
-
 										<tr>
 											<td class="bg-primary text-white w_150">Bairro</td>
 											<td><span id="bairro_dados"></span></td>
 										</tr>
-
 										<tr>
 											<td class="bg-primary text-white w_150">Complemento</td>
 											<td><span id="complemento_dados"></span></td>
 										</tr>
-
 										<tr>
 											<td class="bg-primary text-white w_150">Cidade</td>
 											<td><span id="cidade_dados"></span></td>
 										</tr>
-
 										<tr>
 											<td class="bg-primary text-white w_150">Estado</td>
 											<td><span id="estado_dados"></span></td>
 										</tr>
-
 										<tr>
 											<td class="bg-primary text-white w_150">CEP</td>
 											<td><span id="cep_dados"></span></td>
 										</tr>
-
-
 									</table>
 								</div>
 							</div>
 						</div>
-
-
-
 					</div>
-
-
-
 				</small>
 				<div id="listar_servicos" style="margin-top: 15px"></div>
 			</div>
-
 		</div>
 	</div>
 </div>
-
 
 
 
@@ -330,7 +276,6 @@ if (@$clientes == 'ocultar') {
 			</div>
 			<form id="form-arquivos" method="post">
 				<div class="modal-body">
-
 					<div class="row">
 						<div class="col-md-8">
 							<div class="form-group">
@@ -344,46 +289,33 @@ if (@$clientes == 'ocultar') {
 								<img src="images/arquivos/sem-foto.png" width="60px" id="target-arquivos">
 							</div>
 						</div>
-
-
-
-
 					</div>
-
 					<div class="row">
 						<div class="col-md-8">
 							<input type="text" class="form-control" name="nome-arq" id="nome-arq" placeholder="Nome do Arquivo * "
 								required>
 						</div>
-
 						<div class="col-md-4">
-							<button type="submit" class="btn btn-primary">Inserir</button>
+							<button id="btn_inserir" type="submit" class="btn btn-primary">Inserir <i class="fa-solid fa-check ms-2"></i></button>
+							<button class="btn btn-primary" type="button" id="btn_carregando_inserir" style="display: none">
+								<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Inserindo...
+							</button>
 						</div>
 					</div>
-
 					<hr>
-
 					<small>
 						<div id="listar-arquivos"></div>
 					</small>
-
 					<br>
 					<small>
 						<div align="center" id="mensagem-arquivo"></div>
 					</small>
-
 					<input type="hidden" class="form-control" name="id-arquivo" id="id-arquivo">
-
-
 				</div>
 			</form>
 		</div>
 	</div>
 </div>
-
-
-
-
 
 
 
@@ -396,14 +328,11 @@ if (@$clientes == 'ocultar') {
 				<button id="btn-fechar-contas" aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"><span
 						class="text-white" aria-hidden="true">&times;</span></button>
 			</div>
-
 			<div class="modal-body">
 				<div id="listar_debitos" style="margin-top: 15px">
-
 				</div>
 				<input type="hidden" id="id_contas">
 			</div>
-
 		</div>
 	</div>
 </div>
@@ -415,7 +344,7 @@ if (@$clientes == 'ocultar') {
 
 <!-- Modal Baixar-->
 <div class="modal fade" id="modalBaixar" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-	<div class="modal-dialog " style="box-shadow: rgba(0, 0, 0, 0.07) 0px 1px 2px, rgba(0, 0, 0, 0.07) 0px 2px 4px, rgba(0, 0, 0, 0.07) 0px 4px 8px, rgba(0, 0, 0, 0.07) 0px 8px 16px, rgba(0, 0, 0, 0.07) 0px 16px 32px, rgba(0, 0, 0, 0.07) 0px 32px 64px;">
+	<div class="modal-dialog modal-lg" style="box-shadow: rgba(0, 0, 0, 0.07) 0px 1px 2px, rgba(0, 0, 0, 0.07) 0px 2px 4px, rgba(0, 0, 0, 0.07) 0px 4px 8px, rgba(0, 0, 0, 0.07) 0px 8px 16px, rgba(0, 0, 0, 0.07) 0px 16px 32px, rgba(0, 0, 0, 0.07) 0px 32px 64px;">
 		<div class="modal-content">
 			<div class="modal-header bg-dark text-white">
 				<h4 class="modal-title" id="tituloModal">Baixar Conta: <span id="descricao-baixar"> </span></h4>
@@ -424,18 +353,18 @@ if (@$clientes == 'ocultar') {
 			</div>
 			<form id="form-baixar" method="post">
 				<div class="modal-body">
-
 					<div class="row">
-						<div class="col-md-6">
-							<div class="mb-3">
-								<label>Valor <small class="text-muted">(Total ou Parcial)</small></label>
-								<input onkeyup="mascara_moeda('valor-baixar'); totalizar()" type="text" class="form-control" name="valor-baixar" id="valor-baixar"
+						<div class="col-md-5 col-4">
+							<label>Valor <small class="text-muted">(Total ou Parcial)</small></label>
+							<div class="input-group mb-3">
+								<div class="input-group-prepend">
+									<span class="input-group-text">R$</span>
+								</div>
+								<input onkeyup="mascaraMoeda(this); totalizar()" type="text" class="form-control" name="valor-baixar" id="valor-baixar"
 									required>
 							</div>
 						</div>
-
-
-						<div class="col-md-6">
+						<div class="col-md-7">
 							<div class="form-group">
 								<label>Forma PGTO</label>
 								<select class="form-select" name="saida-baixar" id="saida-baixar" required onchange="calcularTaxa()">
@@ -445,93 +374,95 @@ if (@$clientes == 'ocultar') {
 									for ($i = 0; $i < @count($res); $i++) {
 										foreach ($res[$i] as $key => $value) {
 										}
-
 									?>
 										<option value="<?php echo $res[$i]['id'] ?>"><?php echo $res[$i]['nome'] ?></option>
-
 									<?php } ?>
-
 								</select>
 							</div>
 						</div>
-
 					</div>
-
-
 					<div class="row">
-
-
 						<div class="col-md-3">
 							<div class="mb-3">
 								<label>Multa em R$</label>
-								<input onkeyup="mascara_moeda('valor-multa'); totalizar()" type="text" class="form-control" name="valor-multa" id="valor-multa"
+								<div class="input-group mb-3">
+								<div class="input-group-prepend">
+									<span class="input-group-text">R$</span>
+								</div>
+								<input onkeyup="mascaraMoeda(this); totalizar()" type="text" class="form-control" name="valor-multa" id="valor-multa"
 									placeholder="Ex 15.00" value="0">
+									</div>
 							</div>
 						</div>
-
 						<div class="col-md-3">
 							<div class="mb-3">
 								<label>Júros em R$</label>
-								<input onkeyup="mascara_moeda('valor-juros'); totalizar()" type="text" class="form-control" name="valor-juros" id="valor-juros"
+								<div class="input-group mb-3">
+								<div class="input-group-prepend">
+									<span class="input-group-text">R$</span>
+								</div>
+								<input onkeyup="mascaraMoeda(this); totalizar()" type="text" class="form-control" name="valor-juros" id="valor-juros"
 									placeholder="Ex 0.15" value="0">
+								</div>
 							</div>
 						</div>
-
 						<div class="col-md-3">
 							<div class="mb-3">
 								<label>Desconto R$</label>
-								<input onkeyup="mascara_moeda('valor-desconto'); totalizar()" type="text" class="form-control" name="valor-desconto" id="valor-desconto"
+								<div class="input-group mb-3">
+								<div class="input-group-prepend">
+									<span class="input-group-text">R$</span>
+								</div>
+								<input onkeyup="mascaraMoeda(this); totalizar()" type="text" class="form-control" name="valor-desconto" id="valor-desconto"
 									placeholder="Ex 15.00" value="0">
+								</div>
 							</div>
 						</div>
-
-
-
 						<div class="col-md-3">
 							<div class="mb-3">
 								<label>Taxa PGTO</label>
-								<input onkeyup="totalizar()" type="text" class="form-control" name="valor-taxa" id="valor-taxa"
+								<div class="input-group mb-3">
+								<div class="input-group-prepend">
+									<span class="input-group-text">R$</span>
+								</div>
+								<input onkeyup="mascaraMoeda(this); totalizar()" type="text" class="form-control" name="valor-taxa" id="valor-taxa"
 									placeholder="" value="">
+								</div>
 							</div>
 						</div>
-
 					</div>
-
-
 					<div class="row">
-
 						<div class="col-md-6">
 							<div class="mb-3">
 								<label>Data da Baixa</label>
+								<div class="input-group mb-3">
+								<div class="input-group-prepend">
+									<span class="input-group-text"><i class="fa-regular fa-calendar"></i></span>
+								</div>
 								<input type="date" class="form-control" name="data-baixar" id="data-baixar"
 									value="<?php echo date('Y-m-d') ?>">
+								</div>
 							</div>
 						</div>
-
-
 						<div class="col-md-6">
 							<div class="mb-3">
 								<label>SubTotal</label>
+								<div class="input-group mb-3">
+								<div class="input-group-prepend">
+									<span class="input-group-text">R$</span>
+								</div>
 								<input type="text" class="form-control" name="subtotal" id="subtotal" readonly>
+								</div>
 							</div>
 						</div>
 					</div>
-
-
-
-
 					<small>
 						<div id="mensagem-baixar" align="center"></div>
 					</small>
-
 					<input type="hidden" class="form-control" name="id-baixar" id="id-baixar">
-
-
 				</div>
 				<div class="modal-footer">
-
-					<button type="submit" class="btn btn-success" id="btn_salvar_baixar">Baixar</button>
-
+					<button type="submit" class="btn btn-success" id="btn_salvar_baixar">Baixar <i class="fa-solid fa-check ms-2"></i></button>
 					<button class="btn btn-success" type="button" id="btn_carregando_baixar" style="display: none">
 						<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Carregando...
 					</button>
@@ -564,61 +495,6 @@ if (@$clientes == 'ocultar') {
 	}
 </script>
 
-
-
-
-<script type="text/javascript">
-	$("#form-arquivos").submit(function() {
-		event.preventDefault();
-		var formData = new FormData(this);
-
-		$.ajax({
-			url: 'paginas/' + pag + "/arquivos.php",
-			type: 'POST',
-			data: formData,
-
-			success: function(mensagem) {
-				$('#mensagem-arquivo').text('');
-				$('#mensagem-arquivo').removeClass()
-				if (mensagem.trim() == "Inserido com Sucesso") {
-					//$('#btn-fechar-arquivos').click();
-					$('#nome-arq').val('');
-					$('#arquivo_conta').val('');
-					$('#target-arquivos').attr('src', 'images/arquivos/sem-foto.png');
-					listarArquivos();
-				} else {
-					$('#mensagem-arquivo').addClass('text-danger')
-					$('#mensagem-arquivo').text(mensagem)
-				}
-
-			},
-
-			cache: false,
-			contentType: false,
-			processData: false,
-
-		});
-
-	});
-</script>
-
-<script type="text/javascript">
-	function listarArquivos() {
-		var id = $('#id-arquivo').val();
-		$.ajax({
-			url: 'paginas/' + pag + "/listar-arquivos.php",
-			method: 'POST',
-			data: {
-				id
-			},
-			dataType: "text",
-
-			success: function(result) {
-				$("#listar-arquivos").html(result);
-			}
-		});
-	}
-</script>
 
 
 
@@ -677,55 +553,48 @@ if (@$clientes == 'ocultar') {
 
 
 <script type="text/javascript">
-	function totalizar() {
-		valor = $('#valor-baixar').val();
-		desconto = $('#valor-desconto').val();
-		juros = $('#valor-juros').val();
-		multa = $('#valor-multa').val();
-		taxa = $('#valor-taxa').val();
+function totalizar() {
+// Obtém os valores dos campos
+let valor = $('#valor-baixar').val();
+let desconto = $('#valor-desconto').val();
+let juros = $('#valor-juros').val();
+let multa = $('#valor-multa').val();
+let taxa = $('#valor-taxa').val();
 
-		valor = valor.replace(",", ".");
-		valor = valor.replace(/\.(?=.*\.)/g, "");
-		desconto = desconto.replace(",", ".");
-		juros = juros.replace(",", ".");
-		multa = multa.replace(",", ".");
-		taxa = taxa.replace(",", ".");
+// Substitui vírgulas por pontos e remove pontos extras
+valor = valor.replace(",", ".").replace(/\.(?=.*\.)/g, "");
+desconto = desconto.replace(",", ".").replace(/\.(?=.*\.)/g, "");
+juros = juros.replace(",", ".").replace(/\.(?=.*\.)/g, "");
+multa = multa.replace(",", ".").replace(/\.(?=.*\.)/g, "");
+taxa = taxa.replace(",", ".").replace(/\.(?=.*\.)/g, "");
 
-		if (valor == "") {
-			valor = 0;
-		}
 
-		if (desconto == "") {
-			desconto = 0;
-		}
+// Define valores padrão como 0 se estiverem vazios
+valor = valor === "" ? 0 : parseFloat(valor);
+desconto = desconto === "" ? 0 : parseFloat(desconto);
+juros = juros === "" ? 0 : parseFloat(juros);
+multa = multa === "" ? 0 : parseFloat(multa);
+taxa = taxa === "" ? 0 : parseFloat(taxa);
 
-		if (juros == "") {
-			juros = 0;
-		}
+// Calcula o subtotal
+let subtotal = valor + juros + taxa + multa - desconto;
 
-		if (multa == "") {
-			multa = 0;
-		}
+// Supondo que subtotal já tenha sido calculado
+$('#subtotal').val(formatarMoeda(subtotal));
+}
 
-		if (taxa == "") {
-			taxa = 0;
-		}
+  function formatarMoeda(valor) {
+// Converte o valor para um número
+valor = parseFloat(valor);
 
-		subtotal = parseFloat(valor) + parseFloat(juros) + parseFloat(taxa) + parseFloat(multa) - parseFloat(desconto);
-
-		subtotal = subtotal.toFixed(2);
-
-		$('#subtotal').val(subtotal);
-
-	}
+// Formata o número com duas casas decimais e separador de milhar
+return valor.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
 
 
 	function calcularTaxa() {
 		pgto = $('#saida-baixar').val();
 		valor = $('#valor-baixar').val();
-
-		valor = valor.replace(",", ".");
-
 		$.ajax({
 			url: 'paginas/receber/calcular_taxa.php',
 			method: 'POST',
@@ -734,11 +603,8 @@ if (@$clientes == 'ocultar') {
 				pgto
 			},
 			dataType: "html",
-
 			success: function(result) {
-
 				$('#valor-taxa').val(result);
-
 				totalizar();
 			}
 		});

@@ -1,4 +1,5 @@
-<?php 
+<?php
+session_start();
 require_once("conexao.php");
 
 if( !isset($_REQUEST['email']) || !isset($_REQUEST['token']) ) {
@@ -25,7 +26,7 @@ $_SESSION['temp_reset_token'] = $_REQUEST['token'];
 <html>
 <head>
 	<title><?php echo $nome_sistema ?></title>
-	
+
 	 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
   	 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
   	 <script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
@@ -37,7 +38,7 @@ $_SESSION['temp_reset_token'] = $_REQUEST['token'];
 
 </head>
 <body>
-	<div class="login" >		
+	<div class="login" >
 		<div class="form">
 			<img src="img/logo.png" class="imagem">
 			 <br>
@@ -45,21 +46,19 @@ $_SESSION['temp_reset_token'] = $_REQUEST['token'];
        <br>
 			<form method="post" id="form-recuperar">
 				<div class="mb-3">
-        <input placeholder="Digite uma nova senha" class="form-control" type="password" name="senha" id="senha" required>     
-        </div>  
+        <input placeholder="Digite uma nova senha" class="form-control" type="password" name="senha" id="senha" required>
+        </div>
         <div class="mb-3">
-        <input placeholder="Repetir Senha" class="form-control" type="password" name="re_senha" id="re_senha" required>     
-        </div> 
+        <input placeholder="Repetir Senha" class="form-control" type="password" name="re_senha" id="re_senha" required>
+        </div>
 
-
-       	<input type="hidden" name="token" id="token" value="">
+		<input type="hidden" name="token" id="token" value="<?php echo htmlspecialchars($_REQUEST['token'] ?? ''); ?>">
 
        	<input type="hidden" name="email" id="email" value="<?php echo $_REQUEST['email'] ?>">
 
 				<button type="submit">Alterar Senha</button>
 
-
-			</form>	
+			</form>
 		</div>
 	</div>
 
@@ -89,11 +88,11 @@ $_SESSION['temp_reset_token'] = $_REQUEST['token'];
 				$('#mensagem-recuperar').text('');
 				$('#mensagem-recuperar').removeClass()
 				if (mensagem.trim() == "Senha alterada com Sucesso") {
-					//$('#btn-fechar-rec').click();					
+					//$('#btn-fechar-rec').click();
 					$('#senha').val('');
 					$('#re_senha').val('');
 					alert('Sua Senha foi alterada com Sucesso!!');
-					window.location="index.php";		
+					window.location="index.php";
 
 				} else {
 

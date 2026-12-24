@@ -16,14 +16,9 @@ $valor_abertura_fechar = $_POST['valor_abertura_fechar'];
 
 
 
-$total_caixa_fechar = str_replace(',', '', $total_caixa_fechar);
-
-
-
-$valor_abertura_fechar = str_replace('.', '', $valor_abertura_fechar);
-$valor_abertura_fechar = str_replace(',', '.', $valor_abertura_fechar);
-
-
+// 2. Converte a vírgula para ponto e remove os pontos de milhar
+$valor_abertura_fechar = str_replace(',', '.', str_replace('.', '', $valor_abertura_fechar));
+$total_caixa_fechar = str_replace(',', '.', str_replace('.', '', $total_caixa_fechar));
 
 $query2 = $pdo->query("SELECT * FROM caixas where id = '$id'");
 $res2 = $query2->fetchAll(PDO::FETCH_ASSOC);

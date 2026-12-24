@@ -13,14 +13,9 @@ if (@$formas_pgto == 'ocultar') {
 	<div class="left-content mt-2">
 		<a class="btn ripple btn-primary text-white" onclick="inserir()" type="button"><i class="fe fe-plus me-1"></i>
 			Adicionar Forma de Pagamento</a>
-
-
-
 <a class="btn btn-danger" href="#" onclick="deletarSel()" title="Excluir" id="btn-deletar"
 				style="display:none"><i class="fe fe-trash-2"></i> Deletar</a>
-
 	</div>
-
 </div>
 
 

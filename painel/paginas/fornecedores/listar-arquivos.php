@@ -6,7 +6,7 @@ $id = $_POST['id'];
 echo <<<HTML
 <small>
 HTML;
-$query = $pdo->query("SELECT * FROM $pagina where id_reg = '$id' and registro = 'Cliente' order by id desc");
+$query = $pdo->query("SELECT * FROM $pagina where id_reg = '$id' and registro = 'Fornecedor' order by id desc");
 $res = $query->fetchAll(PDO::FETCH_ASSOC);
 $total_reg = @count($res);
 if($total_reg > 0){

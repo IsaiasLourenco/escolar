@@ -88,9 +88,9 @@ if (@count($res1) > 0) {
 	<meta charset="UTF-8">
 	<meta name='viewport' content='width=device-width, initial-scale=1.0, user-scalable=0'>
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<meta name="Description" content="Fluxo Comunicação Inteligente">
-	<meta name="Author" content="Samuel Lima">
-	<meta name="Keywords" content="fluxo, comunicacao, inteligente, marketing, whatsapp" />
+	<meta name="Description" content="Sistemas de Hugo Vasconcelos Portal Hugo Cursos">
+	<meta name="Author" content="Hugo Vasconcelos">
+	<meta name="Keywords" content="sistemas hugo vasconcelos, sistemas hugo, sistemas portal hugo cursos, portal hugocursos, sistemas com php8" />
 
 	<title><?php echo $nome_sistema ?></title>
 
@@ -121,19 +121,19 @@ if (@count($res1) > 0) {
 
 	<!-- SweetAlert JS -->
 	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-	
+
 
 </head>
 
 <body class="ltr main-body app sidebar-mini">
 
-	<?php if ($mostrar_preloader == 'Sim') { ?>
+	<!-- <?php if ($mostrar_preloader == 'Sim') { ?>
 		<!-- GLOBAL-LOADER -->
 		<div id="global-loader">
 			<img src="../img/loader.gif" class="loader-img loader loader_mobile" alt="">
 		</div>
 		<!-- /GLOBAL-LOADER -->
-	<?php } ?>
+	<?php } ?> -->
 
 	<!-- Page -->
 	<div class="page">
@@ -143,20 +143,16 @@ if (@count($res1) > 0) {
 			<div class="main-header side-header sticky nav nav-item">
 				<div class=" main-container container-fluid">
 					<div class="main-header-left ">
-
-
 						<div class="responsive-logo logo_painel">
 							<a href="index.php" class="header-logo">
 								<img src="../img/foto-painel.png" class="obile-logo dark-logo-1 logo_painel" alt="logo"
 									style="margin-left: -120px !important">
 							</a>
 						</div>
-
 						<div class="app-sidebar__toggle" data-bs-toggle="sidebar">
 							<a class="open-toggle" href="javascript:void(0);"><i class="header-icon fe fe-align-left"></i></a>
 							<a class="close-toggle" href="javascript:void(0);"><i class="header-icon fe fe-x"></i></a>
 						</div>
-
 						<div class="logo-horizontal">
 							<a href="index.php" class="header-logo">
 								<img src="../img/foto-painel.png" class="mobile-logo logo-1" alt="logo">
@@ -164,10 +160,8 @@ if (@count($res1) > 0) {
 							</a>
 						</div>
 						<div class="main-header-center ms-4 d-sm-none d-md-none d-lg-block form-group">
-
 						</div>
 					</div>
-
 					<!-- Adiiconar data -->
 					<div class="ocultar_mobile ocultar_tablet">
 						<?php
@@ -428,31 +422,25 @@ if (@count($res1) > 0) {
 								<path d="M13.293 6.293 7.586 12l5.707 5.707 1.414-1.414L10.414 12l4.293-4.293z" />
 							</svg></div>
 						<ul class="side-menu">
-
 							<li class="slide <?php echo @$home ?>">
 								<a class="side-menu__item" href="index.php">
 									<i class="fa fa-home text-white"></i>
 									<span class="side-menu__label" style="margin-left: 15px">Dashboard</span></a>
 							</li>
-
-
 							<li class="slide <?php echo @$menu_pessoas ?>">
 								<a class="side-menu__item" data-bs-toggle="slide" href="javascript:void(0);">
 									<i class="fa fa-users text-white mt-1"></i>
 									<span class="side-menu__label" style="margin-left: 15px">Pessoas</span><i
 										class="angle fe fe-chevron-right"></i></a>
 								<ul class="slide-menu">
-
 									<li class="<?php echo @$clientes ?>"><a class="slide-item" href="clientes"> Clientes</a></li>
 									<li class="<?php echo @$usuarios ?>"><a class="slide-item" href="usuarios"> Usuários</a></li>
 									<li class="<?php echo @$funcionarios ?>"><a class="slide-item" href="funcionarios"> Funcionários</a>
 									</li>
 									<li class="<?php echo @$fornecedores ?>"><a class="slide-item" href="fornecedores"> Fornecedores</a>
 									</li>
-
 								</ul>
 							</li>
-
 
 
 							<li class="slide <?php echo @$menu_cadastros ?>">
@@ -461,26 +449,18 @@ if (@count($res1) > 0) {
 									<span class="side-menu__label" style="margin-left: 15px">Cadastros</span><i
 										class="angle fe fe-chevron-right"></i></a>
 								<ul class="slide-menu">
-
 									<li class="<?php echo @$formas_pgto ?>"><a class="slide-item" href="formas_pgto"> Formas Pgto</a></li>
-
 									<li class="<?php echo @$frequencias ?> "><a class="slide-item" href="frequencias"> Frequências</a>
 									</li>
-
 									<li class="<?php echo @$cargos ?> "><a class="slide-item" href="cargos"> Cargos</a></li>
-
 									<?php if ($alterar_acessos == 'Sim') { ?>
 										<li class="<?php echo @$grupo_acessos ?>"><a class="slide-item" href="grupo_acessos"> Grupos de
 												Acessos</a></li>
-
 										<li class="<?php echo @$acessos ?>"><a class="slide-item" href="acessos">
 												Acessos</a></li>
 									<?php } ?>
-
 								</ul>
 							</li>
-
-
 
 
 							<li class="slide <?php echo @$menu_financeiro ?>">
@@ -489,33 +469,29 @@ if (@count($res1) > 0) {
 									<span class="side-menu__label" style="margin-left: 15px">Financeiro</span><i
 										class="angle fe fe-chevron-right"></i></a>
 								<ul class="slide-menu">
-
 									<li class="<?php echo @$pagar ?> "><a class="slide-item" href="pagar">Contas a Pagar</a></li>
-
 									<li class="<?php echo @$receber ?> "><a class="slide-item" href="receber">Contas a Receber</a></li>
-
-									<li class="<?php echo @$rel_financeiro ?> ocultar_mobile_app"><a class="slide-item" href=""
-											data-bs-toggle="modal" data-bs-target="#modalRelFin"> Relatório Financeiro</a></li>
-
-
-									<li class="<?php echo @$rel_sintetico_despesas ?> ocultar_mobile_app"><a class="slide-item" href=""
-											data-bs-toggle="modal" data-bs-target="#modalRelSinDesp"> Rel Sintético Despesas</a></li>
-
-									<li class="<?php echo @$rel_sintetico_receber ?> ocultar_mobile_app"><a class="slide-item" href=""
-											data-bs-toggle="modal" data-bs-target="#modalRelSinRec"> Rel Sintético Receber</a></li>
-
-
-									<li class="<?php echo @$rel_balanco ?> ocultar_mobile_app"><a class="slide-item"
-											href="rel/balanco_anual_class.php" target="_blank"> Rel Balanço Anual</a></li>
-
-
-									<li class="<?php echo @$rel_inadimplementes ?> ocultar_mobile_app"><a class="slide-item"
-											href="rel/sintetico_inadimplentes_class.php" target="_blank"> Rel Inadimplementes</a></li>
-
 								</ul>
 							</li>
 
-
+							<li class="slide <?php echo @$menu_relatorios ?>">
+								<a class="side-menu__item" data-bs-toggle="slide" href="javascript:void(0);">
+									<i class="fa-solid fa-file-pdf text-white mt-1"></i>
+									<span class="side-menu__label" style="margin-left: 15px">Rel Financeiro</span><i
+										class="angle fe fe-chevron-right"></i></a>
+								<ul class="slide-menu">
+									<li class="<?php echo @$rel_financeiro ?> ocultar_mobile_app"><a class="slide-item" href=""
+											data-bs-toggle="modal" data-bs-target="#modalRelFin"> Relatório Financeiro</a></li>
+									<li class="<?php echo @$rel_sintetico_despesas ?> ocultar_mobile_app"><a class="slide-item" href=""
+											data-bs-toggle="modal" data-bs-target="#modalRelSinDesp"> Rel Sintético Despesas</a></li>
+									<li class="<?php echo @$rel_sintetico_receber ?> ocultar_mobile_app"><a class="slide-item" href=""
+											data-bs-toggle="modal" data-bs-target="#modalRelSinRec"> Rel Sintético Receber</a></li>
+									<li class="<?php echo @$rel_balanco ?> ocultar_mobile_app"><a class="slide-item"
+											href="rel/balanco_anual_class.php" target="_blank"> Rel Balanço Anual</a></li>
+									<li class="<?php echo @$rel_inadimplementes ?> ocultar_mobile_app"><a class="slide-item"
+											href="rel/sintetico_inadimplentes_class.php" target="_blank"> Rel Inadimplementes</a></li>
+								</ul>
+							</li>
 
 
 							<li class="slide <?php echo @$caixas ?>">
@@ -524,17 +500,10 @@ if (@count($res1) > 0) {
 									<span class="side-menu__label" style="margin-left: 15px">Caixas <?php echo $texto_caixa ?></span></a>
 							</li>
 
-
 							<li class="slide <?php echo @$tarefas ?>">
 								<a class="side-menu__item" href="tarefas">
 									<i class="fa fa-calendar text-white"></i>
 									<span class="side-menu__label" style="margin-left: 15px">Tarefas / Agenda</span></a>
-							</li>
-
-							<li class="slide <?php echo @$agendas ?>">
-								<a class="side-menu__item" href="agendas">
-									<i class="fa fa-calendar text-white"></i>
-									<span class="side-menu__label" style="margin-left: 15px">Agenda</span></a>
 							</li>
 
 							<li class="slide <?php echo @$anotacoes ?>">
@@ -542,12 +511,11 @@ if (@count($res1) > 0) {
 									<i class="fa fa-file-signature text-white"></i>
 									<span class="side-menu__label" style="margin-left: 15px">Anotações</span></a>
 							</li>
-
-
-
-
-
-
+							<li class="slide <?php echo @$backup ?>">
+								<a class="side-menu__item" href="backup/backup.php" target="_blank">
+									<i class="fa fa-database text-white"></i>
+									<span class="side-menu__label" style="margin-left: 12px">Backup</span></a>
+							</li>
 
 						</ul>
 						<div class="slide-right" id="slide-right"><svg xmlns="http://www.w3.org/2000/svg" fill="#7b8191" width="24"
@@ -600,8 +568,8 @@ if (@count($res1) > 0) {
 		<?php if ($pagina != 'vendas') { ?>
 			<div class="main-footer">
 				<div class="container-fluid pt-0 ht-100p">
-					Copyright © <?php echo date('Y'); ?> Desevolverdor <a href="https://www.monielsistemas.com.br" target="_blank"
-						class="text-primary"> monielsistemas.com.br</a>. Todos
+					Copyright © <?php echo date('Y'); ?> Desevolverdor <a href="https://www.hugocursos.com.br" target="_blank"
+						class="text-primary"> hugocursos.com.br</a>. Todos
 					os direitos reservados
 				</div>
 			</div>
@@ -668,9 +636,10 @@ if (@count($res1) > 0) {
 	<!--INTERNAL  INDEX JS -->
 	<script src="../assets/js/index.js"></script>
 
-
-
-
+<!-- FULLCALENDER -->
+<script src="../fullcalendar/dist/index.global.min.js"></script>
+<script src="../fullcalendar/core/locales/pt-br.global.min.js"></script>
+<script src="js/fullcalendar.js"></script>
 
 </body>
 
@@ -686,108 +655,91 @@ if (@count($res1) > 0) {
 				<button id="btn-fechar" aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"><span
 						class="text-white" aria-hidden="true">&times;</span></button>
 			</div>
-
 			<form id="form-perfil">
 				<div class="modal-body">
-
-
 					<div class="row">
 						<div class="col-md-6 mb-3 needs-validation was-validated">
 							<label>Nome</label>
 							<input type="text" class="form-control" id="nome_perfil" name="nome" placeholder="Seu Nome"
 								value="<?php echo @$nome_usuario ?>" required>
 						</div>
-
-
-
-						<div class="col-md-3 mb-3">
+						<div class="col-md-3 mb-2 col-6">
 							<label>Telefone</label>
-							<input type="text" class="form-control" id="telefone_perfil" name="telefone" placeholder="Seu Telefone"
+							<div class="input-group mb-3">
+								<div class="input-group-prepend">
+									<span class="input-group-text"><i class="fa-solid fa-phone"></i></span>
+								</div>
+								<input type="text" class="form-control" id="telefone_perfil" name="telefone" placeholder="Seu Telefone"
 								value="<?php echo @$telefone_usuario ?>" required>
+							</div>
 						</div>
-
-						<div class="col-md-3 mb-2">
-							<label>Nascimento</label>
-							<input type="date" class="form-control" id="data_nasc_perfil" name="data_nasc" placeholder=""
+						<div class="col-md-3 mb-2 col-6">
+							<label>Data Nascimento</label>
+							<div class="input-group mb-3">
+								<div class="input-group-prepend">
+									<span class="input-group-text"><i class="fa-regular fa-calendar"></i></span>
+								</div>
+								<input type="date" class="form-control" id="data_nasc_perfil" name="data_nasc" placeholder=""
 								value="<?php echo @$data_nasc_usuario ?>">
+							</div>
 						</div>
 					</div>
-
-
 					<div class="row">
-
-						<div class="col-md-6 mb-3">
+						<div class="col-md-6 mb-2 col-6">
 							<label>Email</label>
-							<input type="email" class="form-control" id="email_perfil" name="email" placeholder="Seu Nome"
+							<div class="input-group mb-3">
+								<div class="input-group-prepend">
+									<span class="input-group-text"><i class="fa-regular fa-envelope"></i></span>
+								</div>
+								<input type="email" class="form-control" id="email_perfil" name="email" placeholder="Seu Nome"
 								value="<?php echo @$email_usuario ?>" required>
+							</div>
 						</div>
-
-
 						<div class="col-md-3 mb-3 needs-validation was-validated">
 							<label>Senha</label>
 							<input type="password" class="form-control" id="senha_perfil" name="senha" placeholder="Senha"
 								value="<?php echo @$senha_usuario ?>" required>
 						</div>
-
 						<div class="col-md-3 mb-3 needs-validation was-validated">
 							<label>Confirmar Senha</label>
 							<input type="password" class="form-control" id="conf_senha_perfil" name="conf_senha"
 								placeholder="Confirmar Senha" value="" required>
 						</div>
-
-
 					</div>
-
-
 					<div class="row">
-
 						<div class="col-md-3 mb-2">
 							<label>CEP</label>
 							<input type="text" class="form-control" id="cep_perfil" name="cep" placeholder="CEP"
 								onblur="pesquisacepperfil(this.value);" value="<?php echo @$cep_usuario ?>">
 						</div>
-
 						<div class="col-md-7 mb-2">
 							<label>Rua</label>
 							<input type="text" class="form-control" id="endereco_perfil" name="endereco" placeholder="Rua"
 								value="<?php echo @$endereco_usuario ?>">
 						</div>
-
 						<div class="col-md-2 mb-2">
 							<label>Número</label>
 							<input type="text" class="form-control" id="numero_perfil" name="numero" placeholder="Número"
 								value="<?php echo @$numero_usuario ?>">
 						</div>
 					</div>
-
 					<div class="row">
-
 						<div class="col-md-4 mb-2">
 							<label>Complemento</label>
 							<input type="text" class="form-control" id="complemento_perfil" name="complemento" placeholder="Bloco A AP 150" value="<?php echo @$complemento_usuario ?>">
 						</div>
-
 						<div class="col-md-4 mb-2">
 							<label>Bairro</label>
 							<input type="text" class="form-control" id="bairro_perfil" name="bairro" placeholder="Bairro"
 								value="<?php echo @$bairro_usuario ?>">
 						</div>
-
 						<div class="col-md-4 mb-2">
 							<label>Cidade</label>
 							<input type="text" class="form-control" id="cidade_perfil" name="cidade" placeholder="Cidade"
 								value="<?php echo @$cidade_usuario ?>">
 						</div>
-
-
-
-
 					</div>
-
-
-
 					<div class="row">
-
 						<div class="col-md-3 mb-2">
 							<label>Estado</label>
 							<select class="form-select" id="estado_perfil" name="estado" value="<?php echo @$estado_usuario ?>">
@@ -823,25 +775,16 @@ if (@count($res1) > 0) {
 								<option value="EX" <?php if ($estado_usuario == 'EX') { ?> selected <?php } ?>>Estrangeiro</option>
 							</select>
 						</div>
-
 						<div class="col-md-5 mb-3">
 							<label>Foto</label>
 							<input type="file" class="form-control" id="foto_perfil" name="foto" value="<?php echo @$foto_usuario ?>"
 								onchange="carregarImgPerfil()">
 						</div>
-
 						<div class="col-md-3 mb-3">
-							<img src="images/perfil/<?php echo $foto_usuario ?>" width="80px" id="target-usu">
-
+						<img src="images/perfil/<?php echo $foto_usuario ?>" width="80px" id="target-usu">
 						</div>
-
-
 					</div>
-
-
 					<input type="hidden" name="id_usuario" value="<?php echo @$id_usuario ?>">
-
-
 					<br>
 					<small>
 						<div id="msg-perfil" align="center"></div>
@@ -859,10 +802,6 @@ if (@count($res1) > 0) {
 </div>
 
 
-
-
-
-
 <!-- Modal Config -->
 <div class="modal fade" id="modalConfig" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
 	<div class="modal-dialog modal-xl" role="document">
@@ -874,114 +813,144 @@ if (@count($res1) > 0) {
 			</div>
 			<form id="form-config">
 				<div class="modal-body">
-
-
 					<div class="row mb-3">
 						<div class="col-md-4">
 							<label>Nome do Projeto</label>
 							<input type="text" class="form-control" id="nome_sistema" name="nome_sistema"
 								placeholder="Delivery Interativo" value="<?php echo @$nome_sistema ?>" required>
 						</div>
-
-						<div class="col-md-4">
-							<label>Email Sistema</label>
-							<input type="email" class="form-control" id="email_sistema" name="email_sistema"
+						<div class="col-md-5 mb-2 col-6">
+						<label>Email Sistema</label>
+							<div class="input-group mb-3">
+								<div class="input-group-prepend">
+									<span class="input-group-text"><i class="fa-regular fa-envelope"></i></span>
+								</div>
+								<input type="email" class="form-control" id="email_sistema" name="email_sistema"
 								placeholder="Email do Sistema" value="<?php echo @$email_sistema ?>">
+							</div>
 						</div>
-
-
-						<div class="col-md-4">
-							<label>Telefone Sistema</label>
-							<input type="text" class="form-control" id="telefone_sistema" name="telefone_sistema"
+						<div class="col-md-3 mb-2 col-6">
+						<label>Telefone Sistema</label>
+							<div class="input-group mb-3">
+								<div class="input-group-prepend">
+									<span class="input-group-text"><i class="fa-solid fa-phone"></i></span>
+								</div>
+								<input type="text" class="form-control" id="telefone_sistema" name="telefone_sistema"
 								placeholder="Telefone do Sistema" value="<?php echo @$telefone_sistema ?>" required>
+							</div>
 						</div>
-
 					</div>
-
 					<div class="row">
 						<div class="col-md-3">
 							<label>CNPJ Sistema</label>
 							<input type="text" class="form-control" id="cnpj_sistema" name="cnpj_sistema" placeholder="CNPJ"
 								value="<?php echo @$cnpj_sistema ?>">
 						</div>
-
 						<div class="col-md-3">
 							<label>Instagram</label>
 							<input type="text" class="form-control" id="instagram_sistema" name="instagram_sistema"
 								placeholder="Link do Instagram" value="<?php echo @$instagram_sistema ?>">
 						</div>
-
 						<div class="col-md-6">
 							<label>Dados para Pagamentos</label>
 							<input type="text" class="form-control" id="dados_pagamento" name="dados_pagamento"
 								placeholder="Vai aparecer nas cobranças se preenchido" value="<?php echo @$dados_pagamento ?>">
 						</div>
-
 					</div>
-
-
 					<div class="row mb-3">
 						<div class="col-md-8">
 							<label>Endereço <small>(Rua Número Bairro e Cidade)</small></label>
 							<input type="text" class="form-control" id="endereco_sistema" name="endereco_sistema"
 								placeholder="Rua X..." value="<?php echo @$endereco_sistema ?>">
 						</div>
-
 						<div class="col-md-2">
 							<label>Multa Atraso Conta</label>
 							<input type="text" class="form-control" id="multa_atraso" name="multa_atraso" placeholder="Valor em R$"
 								value="<?php echo @$multa_atraso ?>">
 						</div>
-
 						<div class="col-md-2">
 							<label>Júros Atraso Dia Conta</label>
 							<input type="text" class="form-control" id="juros_atraso" name="juros_atraso" placeholder="Valor em %"
 								value="<?php echo @$juros_atraso ?>">
 						</div>
-
-
 					</div>
-
-
 					<div class="row mb-3">
-
 						<div class="col-md-3">
-							<label>Assinatura Recibo</label>
+							<label>
+								<div class="icones_mobile" class="dropdown" style="display: inline-block; ">
+									<a title="Clique para ver as opções das apis" href="#" aria-expanded="false" aria-haspopup="true"
+										data-bs-toggle="dropdown" class="dropdown"><i class="fa fa-info-circle text-primary"></i> </a>
+									<div class="dropdown-menu tx-13" style="width:500px">
+										<div class="dropdown-item-text " style="width:500px; background: #c3fff0">
+											<p class="mt-1">Mostrar ou não a assinatura nos recibos. <br><br>
+
+											</p>
+										</div>
+									</div>
+								</div>
+								Assinatura Recibo
+							</label>
 							<select name="assinatura_recibo" class="form-select">
 								<option value="Sim" <?php if ($assinatura_recibo == 'Sim') { ?> selected <?php } ?>>Sim</option>
 								<option value="Não" <?php if ($assinatura_recibo == 'Não') { ?> selected <?php } ?>>Não</option>
 							</select>
 						</div>
-
 						<div class="col-md-3">
-							<label>Impressão Automática</label>
+							<label>
+								<div class="icones_mobile" class="dropdown" style="display: inline-block; ">
+									<a title="Clique para ver as opções das apis" href="#" aria-expanded="false" aria-haspopup="true"
+										data-bs-toggle="dropdown" class="dropdown"><i class="fa fa-info-circle text-primary"></i> </a>
+									<div class="dropdown-menu tx-13" style="width:500px">
+										<div class="dropdown-item-text " style="width:500px; background: #c3fff0">
+											<p class="mt-1">Se deixar ativado, ao clicar no botão de imprimir, o sistema irá imprimir automaticamente o recibo "Esta função só fuciona no navegadpor Firefox".
+==
+											</p>
+										</div>
+									</div>
+								</div>
+								Impressão Automática
+							</label>
 							<select name="impressao_automatica" class="form-select">
 								<option value="Sim" <?php if ($impressao_automatica == 'Sim') { ?> selected <?php } ?>>Sim</option>
 								<option value="Não" <?php if ($impressao_automatica == 'Não') { ?> selected <?php } ?>>Não</option>
 							</select>
 						</div>
-
-
 						<div class="col-md-3">
-							<label>Entrar Automáticamente</label>
+							<label><div class="icones_mobile" class="dropdown" style="display: inline-block; ">
+									<a title="Clique para ver as opções das apis" href="#" aria-expanded="false" aria-haspopup="true"
+										data-bs-toggle="dropdown" class="dropdown"><i class="fa fa-info-circle text-primary"></i> </a>
+									<div class="dropdown-menu tx-13" style="width:500px">
+										<div class="dropdown-item-text " style="width:500px; background: #c3fff0">
+											<p class="mt-1">"Se deixar ativado, você entrará automaticamente no sistema sem precisar inserir login e senha. Ative essa opção apenas se este computador for usado exclusivamente por você.".
+
+											</p>
+										</div>
+									</div>
+								</div> Entrar Automáticamente</label>
 							<select name="entrar_automatico" class="form-select">
 								<option value="Sim" <?php if ($entrar_automatico == 'Sim') { ?> selected <?php } ?>>Sim</option>
 								<option value="Não" <?php if ($entrar_automatico == 'Não') { ?> selected <?php } ?>>Não</option>
 							</select>
 						</div>
-
 						<div class="col-md-3">
-							<label>Mostrar PreLoader</label>
+							<label><div class="icones_mobile" class="dropdown" style="display: inline-block; ">
+									<a title="Clique para ver as opções das apis" href="#" aria-expanded="false" aria-haspopup="true"
+										data-bs-toggle="dropdown" class="dropdown"><i class="fa fa-info-circle text-primary"></i> </a>
+									<div class="dropdown-menu tx-13" style="width:500px">
+										<div class="dropdown-item-text " style="width:500px; background: #c3fff0">
+											<p class="mt-1">Se deixar ativado, aparecerá um preloader ao entrar no sistema e navegar entre as páginas.
+
+											</p>
+										</div>
+									</div>
+								</div> Mostrar PreLoader</label>
 							<select name="mostrar_preloader" class="form-select">
-								<option value="Sim" <?php if ($mostrar_preloader == 'Sim') { ?> selected <?php } ?>>Sim</option>
-								<option value="Não" <?php if ($mostrar_preloader == 'Não') { ?> selected <?php } ?>>Não</option>
+								<!-- <option value="Sim" <?php if ($mostrar_preloader == 'Sim') { ?> selected <?php } ?>>Sim</option>
+								<option value="Não" <?php if ($mostrar_preloader == 'Não') { ?> selected <?php } ?>>Não</option> -->
 							</select>
 						</div>
 					</div>
-
-
 					<div class="row mb-3">
-
 						<div class="col-md-3">
 							<label>
 								<div class="icones_mobile" class="dropdown" style="display: inline-block; ">
@@ -992,27 +961,21 @@ if (@count($res1) > 0) {
 											<p class="mt-1">Integrei ao projeto 3 serviços de apis, estes serviços sáo terceirizados e tem
 												custo adicional
 												para utilização, segue abaixo site e contato dos 3. <br><br>
-
 												<b>1 - (Menuia)</b> Diego (81)98976-9960 <br>
 												<a href="https://chatbot.menuia.com/" target="_blank">https://chatbot.menuia.com/ </a>
 												<br><br>
-
 												<b>2 - (WordMensagens)</b> Bruno (44) 99986-3238 <br>
 												<a href="http://wordmensagens.com.br/sistema/index.php"
 													target="_blank">http://wordmensagens.com.br/sistema/index.php </a>
 												<br><br>
-
 												<b>3 - (NewTek)</b> Nando Silva (21) 99998-8666 <br>
 												<a href="https://webapp.newteksoft.com.br/" target="_blank">https://webapp.newteksoft.com.br/
 												</a>
 												<br><br>
-
 											</p>
-
 										</div>
 									</div>
 								</div>
-
 								Api Whatsapp <a href="#" onclick="testarApi()" title="Testar disparo Api">
 									<i class="fa-brands fa-whatsapp text-verde"></i></a>
 							</label>
@@ -1021,35 +984,20 @@ if (@count($res1) > 0) {
 								<option value="menuia" <?php if ($api_whatsapp == 'menuia') { ?> selected <?php } ?>>Menuia</option>
 								<option value="wm" <?php if ($api_whatsapp == 'wm') { ?> selected <?php } ?>>WordMensagens</option>
 								<option value="newtek" <?php if ($api_whatsapp == 'newtek') { ?> selected <?php } ?>>NewTek</option>
-
-
 							</select>
 						</div>
-
-
 						<div class="col-md-4">
 							<label>Token Whatsapp (appkey)</label>
 							<input type="text" class="form-control" id="token_whatsapp" name="token_whatsapp"
 								placeholder="Token ou App Key" value="<?php echo @$token_whatsapp ?>">
 						</div>
-
-
 						<div class="col-md-5">
 							<label>Instância Whatsapp (authKey)</label>
 							<input type="text" class="form-control" id="instancia_whatsapp" name="instancia_whatsapp"
 								placeholder="Instância ou authKey" value="<?php echo @$instancia_whatsapp ?>">
 						</div>
-
-
 					</div>
-
-
-
-
-
-
 					<div class="row mb-3">
-
 						<div class="col-md-3">
 							<label>Ocultar Itens Mobile</label>
 							<select name="ocultar_mobile" class="form-select">
@@ -1057,42 +1005,58 @@ if (@count($res1) > 0) {
 								<option value="Não" <?php if ($ocultar_mobile == 'Não') { ?> selected <?php } ?>>Não</option>
 							</select>
 						</div>
-
-
-
 						<div class="col-md-3">
-							<label>Alterar Acessos</label>
+							<label><div class="icones_mobile" class="dropdown" style="display: inline-block; ">
+									<a title="Clique para ver as opções das apis" href="#" aria-expanded="false" aria-haspopup="true"
+										data-bs-toggle="dropdown" class="dropdown"><i class="fa fa-info-circle text-primary"></i> </a>
+									<div class="dropdown-menu tx-13" style="width:500px">
+										<div class="dropdown-item-text " style="width:500px; background: #c3fff0">
+											<p class="mt-1">"Uso interno do sistema, para alterar os acessos dos usuários."<br><br>
+
+											</p>
+										</div>
+									</div>
+								</div> Alterar Acessos</label>
 							<select name="alterar_acessos" class="form-select">
 								<option value="Sim" <?php if ($alterar_acessos == 'Sim') { ?> selected <?php } ?>>Sim</option>
 								<option value="Não" <?php if ($alterar_acessos == 'Não') { ?> selected <?php } ?>>Não</option>
 							</select>
 						</div>
-
-
-
 						<div class="col-md-3">
-							<label>Marca D'agua Rel</label>
+							<label><div class="icones_mobile" class="dropdown" style="display: inline-block; ">
+									<a title="Clique para ver as opções das apis" href="#" aria-expanded="false" aria-haspopup="true"
+										data-bs-toggle="dropdown" class="dropdown"><i class="fa fa-info-circle text-primary"></i> </a>
+									<div class="dropdown-menu tx-13" style="width:500px">
+										<div class="dropdown-item-text " style="width:500px; background: #c3fff0">
+											<p class="mt-1">"Mostrar ou não a marca d'agua no relatório financeiro"<br><br>
+
+											</p>
+										</div>
+									</div>
+								</div> Marca D'agua Rel</label>
 							<select name="marca_dagua" class="form-select">
 								<option value="Sim" <?php if ($marca_dagua == 'Sim') { ?> selected <?php } ?>>Sim</option>
 								<option value="Não" <?php if ($marca_dagua == 'Não') { ?> selected <?php } ?>>Não</option>
 							</select>
 						</div>
-
 						<div class="col-md-3">
-							<label>Abert Obrigatória Caxa</label>
+							<label><div class="icones_mobile" class="dropdown" style="display: inline-block; ">
+									<a title="Clique para ver as opções das apis" href="#" aria-expanded="false" aria-haspopup="true"
+										data-bs-toggle="dropdown" class="dropdown"><i class="fa fa-info-circle text-primary"></i> </a>
+									<div class="dropdown-menu tx-13" style="width:500px">
+										<div class="dropdown-item-text " style="width:500px; background: #c3fff0">
+											<p class="mt-1">"desixar ativado caso queira que o Usuário só faça venda após abrir a caixa."<br><br>
+
+											</p>
+										</div>
+									</div>
+								</div> Abert Obrigatória Caxa</label>
 							<select name="abertura_caixa" class="form-select">
 								<option value="Sim" <?php if ($abertura_caixa == 'Sim') { ?> selected <?php } ?>>Sim</option>
 								<option value="Não" <?php if ($abertura_caixa == 'Não') { ?> selected <?php } ?>>Não</option>
 							</select>
 						</div>
-
-
-
-
 					</div>
-
-
-
 					<div class="row mb-3">
 						<div class="col-md-4">
 							<div class="form-group">
@@ -1105,8 +1069,6 @@ if (@count($res1) > 0) {
 								<img src="../img/<?php echo $logo_sistema ?>" width="80px" id="target-logo">
 							</div>
 						</div>
-
-
 						<div class="col-md-4">
 							<div class="form-group">
 								<label>Ícone (*Png)</label>
@@ -1119,13 +1081,7 @@ if (@count($res1) > 0) {
 								<img src="../img/<?php echo $icone_sistema ?>" width="50px" id="target-icone">
 							</div>
 						</div>
-
-
 					</div>
-
-
-
-
 					<div class="row mb-3">
 						<div class="col-md-4">
 							<div class="form-group">
@@ -1139,10 +1095,6 @@ if (@count($res1) > 0) {
 								<img src="../img/<?php echo @$logo_rel ?>" width="80px" id="target-logo-rel">
 							</div>
 						</div>
-
-
-
-
 						<div class="col-md-4">
 							<div class="form-group">
 								<label>Logo Painél (Clara)(*PNG)</label>
@@ -1155,8 +1107,6 @@ if (@count($res1) > 0) {
 								<img src="../img/foto-painel.png" width="80px" id="target-painel">
 							</div>
 						</div>
-
-
 						<div class="col-md-4">
 							<div class="form-group">
 								<label>Assinatura (*Jpg)</label>
@@ -1169,12 +1119,7 @@ if (@count($res1) > 0) {
 								<img src="../img/assinatura.jpg" width="80px" id="target-assinatura">
 							</div>
 						</div>
-
-
-
 					</div>
-
-
 					<br>
 					<small>
 						<div id="msg-config" align="center"></div>
@@ -1226,16 +1171,24 @@ if (@count($res1) > 0) {
 					<div class="row">
 						<div class="col-md-4">
 							<label>Data Inicial</label>
-							<input type="date" name="dataInicial" id="dataInicialRel-Fin" class="form-control"
-								value="<?php echo $data_atual ?>">
+							<div class="input-group mb-3">
+								<div class="input-group-prepend">
+									<span class="input-group-text"><i class="fa-regular fa-calendar"></i></span>
+								</div>
+								<input type="date" name="dataInicial" id="dataInicialRel-Fin" class="form-control"
+									value="<?php echo $data_atual ?>">
+							</div>
 						</div>
-
 						<div class="col-md-4">
 							<label>Data Final</label>
-							<input type="date" name="dataFinal" id="dataFinalRel-Fin" class="form-control"
-								value="<?php echo $data_atual ?>">
+							<div class="input-group mb-3">
+								<div class="input-group-prepend">
+									<span class="input-group-text"><i class="fa-regular fa-calendar"></i></span>
+								</div>
+								<input type="date" name="dataFinal" id="dataFinalRel-Fin" class="form-control"
+									value="<?php echo $data_atual ?>">
+							</div>
 						</div>
-
 						<div class="col-md-4">
 							<label>Filtro Data</label>
 							<select name="filtro_data" class="form-select">
@@ -1245,8 +1198,6 @@ if (@count($res1) > 0) {
 							</select>
 						</div>
 					</div>
-
-
 					<div class="row">
 						<div class="col-md-4">
 							<label>Entradas / Saídas</label>
@@ -1255,13 +1206,11 @@ if (@count($res1) > 0) {
 								<option value="pagar">Saídas / Despesas</option>
 							</select>
 						</div>
-
 						<div class="col-md-4">
 							<label>Tipo Lançamento</label>
 							<select name="filtro_lancamento" class="form-select">
 								<option value="">Tudo</option>
 								<option value="Conta">Ganhos / Despesas</option>
-
 							</select>
 						</div>
 						<div class="col-md-4">
@@ -1273,9 +1222,6 @@ if (@count($res1) > 0) {
 							</select>
 						</div>
 					</div>
-
-
-
 				</div>
 				<div class="modal-footer">
 					<button type="submit" class="btn btn-primary">Gerar<i class="fa fa-check ms-2"></i></button>
@@ -1320,16 +1266,24 @@ if (@count($res1) > 0) {
 					<div class="row">
 						<div class="col-md-4">
 							<label>Data Inicial</label>
-							<input type="date" name="dataInicial" id="dataInicialRel-Sim-Des" class="form-control"
-								value="<?php echo $data_atual ?>">
+							<div class="input-group mb-3">
+								<div class="input-group-prepend">
+									<span class="input-group-text"><i class="fa-regular fa-calendar"></i></span>
+								</div>
+								<input type="date" name="dataInicial" id="dataInicialRel-Sim-Des" class="form-control"
+									value="<?php echo $data_atual ?>">
+							</div>
 						</div>
-
 						<div class="col-md-4">
 							<label>Data Final</label>
-							<input type="date" name="dataFinal" id="dataFinalRel-Sim-Des" class="form-control"
-								value="<?php echo $data_atual ?>">
+							<div class="input-group mb-3">
+								<div class="input-group-prepend">
+									<span class="input-group-text"><i class="fa-regular fa-calendar"></i></span>
+								</div>
+								<input type="date" name="dataFinal" id="dataFinalRel-Sim-Des" class="form-control"
+									value="<?php echo $data_atual ?>">
+							</div>
 						</div>
-
 						<div class="col-md-4">
 							<label>Filtro Data</label>
 							<select name="filtro_data" class="form-select">
@@ -1339,17 +1293,12 @@ if (@count($res1) > 0) {
 							</select>
 						</div>
 					</div>
-
-
 					<div class="row">
-
-
 						<div class="col-md-4">
 							<label>Tipo Filtro Contas</label>
 							<select name="filtro_lancamento" class="form-select">
 								<option value="fornecedor">Fornecedores</option>
 								<option value="funcionario">Funcionário</option>
-
 							</select>
 						</div>
 						<div class="col-md-4">
@@ -1361,9 +1310,6 @@ if (@count($res1) > 0) {
 							</select>
 						</div>
 					</div>
-
-
-
 				</div>
 				<div class="modal-footer">
 					<button type="submit" class="btn btn-primary">Gerar<i class="fa fa-check ms-2"></i></button>
@@ -1409,14 +1355,24 @@ if (@count($res1) > 0) {
 					<div class="row">
 						<div class="col-md-4">
 							<label>Data Inicial</label>
+							<div class="input-group mb-3">
+								<div class="input-group-prepend">
+									<span class="input-group-text"><i class="fa-regular fa-calendar"></i></span>
+								</div>
 							<input type="date" name="dataInicial" id="dataInicialRel-Sim-Rec" class="form-control"
 								value="<?php echo $data_atual ?>">
+					</div>
 						</div>
 
 						<div class="col-md-4">
 							<label>Data Final</label>
-							<input type="date" name="dataFinal" id="dataFinalRel-Sim-Rec" class="form-control"
-								value="<?php echo $data_atual ?>">
+							<div class="input-group mb-3">
+								<div class="input-group-prepend">
+									<span class="input-group-text"><i class="fa-regular fa-calendar"></i></span>
+								</div>
+								<input type="date" name="dataFinal" id="dataFinalRel-Sim-Rec" class="form-control"
+									value="<?php echo $data_atual ?>">
+							</div>
 						</div>
 
 						<div class="col-md-4">
@@ -1486,16 +1442,17 @@ if (@count($res1) > 0) {
 
 
 
+<!-- FULLCALENDER -->
+<script src="../fullcalendar/dist/index.global.min.js"></script>
+<script src="../fullcalendar/core/locales/pt-br.global.min.js"></script>
 
 
-<script src='js/index.global.min.js'></script>
-<script src="js/bootstrap5/index.global.min.js"></script>
-<script src='js/core/locales-all.global.min.js'></script>
+<!-- <script src='js/fullcalendar.js'></script> -->
+
 
 <script src='js/custom.js'></script>
 <script src='js/converter_data.js'></script>
 <script src='js/carregar_eventos.js'></script>
-
 
 
 
@@ -1636,18 +1593,14 @@ if (@count($res1) > 0) {
 
 <script type="text/javascript">
 	$("#form-config").submit(function() {
-
 		event.preventDefault();
 		var formData = new FormData(this);
-
 		$('#btn_salvar_config').hide();
 		$('#btn_carregando_config').show();
-
 		$.ajax({
 			url: "editar-config.php",
 			type: 'POST',
 			data: formData,
-
 			success: function(mensagem) {
 				$('#msg-config').text('');
 				$('#msg-config').removeClass()
@@ -1655,26 +1608,17 @@ if (@count($res1) > 0) {
 					sucesso();
 					$('#btn-fechar-config').click();
 					location.reload();
-
-
 				} else {
-
 					$('#msg-config').addClass('text-danger')
 					$('#msg-config').text(mensagem)
 				}
-
 				$('#btn_salvar_config').show();
 				$('#btn_carregando_config').hide();
-
-
 			},
-
 			cache: false,
 			contentType: false,
 			processData: false,
-
 		});
-
 	});
 </script>
 

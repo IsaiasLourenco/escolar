@@ -96,7 +96,7 @@ if($marca_dagua == 'Sim'){ ?>
 	<div style="border-style: solid; font-size: 10px; height: 50px;">
 		<table style="width: 100%; border: 0px solid #ccc;">
 			<tr>
-				<td style="border: 1px; solid #000; width: 7%; text-align: left;">
+				<td style="width: 7%; text-align: left;">
 					<img style="margin-top: 7px; margin-left: 7px;" id="imag" src="<?php echo $url_sistema ?>img/logo.jpg" width="110px">
 				</td>
 				<td style="width: 30%; text-align: left; font-size: 13px;">
@@ -144,7 +144,7 @@ if($marca_dagua == 'Sim'){ ?>
 	</table>
 </div>
 
-<div id="content" style="margin-top: 0;">
+<div id="content" style="margin-top: -10px;">
 
 
 
@@ -392,25 +392,15 @@ if($fornecedor != 0 || $funcionario != 0){
 			<thead>
 				<tbody>
 					<tr>
-
 						<td style="font-size: 10px; width:300px; text-align: right;"></td>
-
-						
-
 						<td style="font-size: 10px; width:70px; text-align: right;"><b>Pendentes: <span style="color:red"><?php echo $pendentes ?></span></td>
-
 							<td style="font-size: 10px; width:70px; text-align: right;"><b>Pagas: <span style="color:green"><?php echo $pagas ?></span></td>
-
-
 								<td style="font-size: 10px; width:140px; text-align: right;"><b>Pendentes: <span style="color:red">R$ <?php echo $total_pendentesF ?></span></td>
-
 									<td style="font-size: 10px; width:120px; text-align: right;"><b>Pagas: <span style="color:green">R$ <?php echo $total_pagasF ?></span></td>
-						
 					</tr>
 				</tbody>
 			</thead>
 		</table>
-
 </body>
 
 </html>

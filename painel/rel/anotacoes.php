@@ -168,7 +168,7 @@ if($marca_dagua == 'Sim'){ ?>
 	<div style="border-style: solid; font-size: 10px; height:70px;">
 		<table style="width: 100%; border: 0px solid #ccc;">
 			<tr>
-				<td style="border: 1px; solid #000; width: 30%; text-align: left;">
+				<td style="width: 30%; text-align: left;">
 					<img style="margin-top: 0px; margin-left: 7px;" id="imag" src="<?php echo $url_sistema ?>img/logo.jpg" width="120px">
 				</td>
 				

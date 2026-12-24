@@ -203,10 +203,16 @@ if($grupo_acessos == 'ocultar' and $acessos == 'ocultar' and $cargos == 'ocultar
 }
 
 
-if($receber == 'ocultar' and $pagar == 'ocultar' and $rel_balanco == 'ocultar' and $rel_sintetico_despesas == 'ocultar' and $rel_sintetico_receber == 'ocultar' and $rel_financeiro == 'ocultar' and $rel_inadimplementes == 'ocultar'){
+if($receber == 'ocultar' and $pagar == 'ocultar'){
 	$menu_financeiro = 'ocultar';
 }else{
 	$menu_financeiro = '';
+}
+
+if($rel_balanco == 'ocultar' and $rel_sintetico_despesas == 'ocultar' and $rel_sintetico_receber == 'ocultar' and $rel_financeiro == 'ocultar' and $rel_inadimplementes == 'ocultar'){
+	$menu_relatorios = 'ocultar';
+}else{
+	$menu_relatorios = '';
 }
 
 

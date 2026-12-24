@@ -27,7 +27,6 @@ if($tipo_pessoa == 'Física' and $cpf != ""){
 }
 
 
-
 //validacao email
 if($email != ""){
 	$query = $pdo->query("SELECT * from $tabela where email = '$email'");
